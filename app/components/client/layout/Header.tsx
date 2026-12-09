@@ -11,7 +11,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const lastY = useRef(0);
 
-  // Hide on scroll down, reveal on scroll up
+  // hide on scroll down, show on scroll up
   useEffect(() => {
     let ticking = false;
     const onScroll = () => {
@@ -53,7 +53,7 @@ export default function Header() {
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden xl:block 2xl:absolute 2xl:left-1/2 2xl:-translate-x-1/2">
+          <nav aria-label="Main" className="hidden xl:block 2xl:absolute 2xl:inset-x-0 2xl:mx-auto 2xl:w-fit">
             <ul className="flex items-center gap-[clamp(18px,2.9vw-19px,36px)]">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label}>
@@ -72,7 +72,7 @@ export default function Header() {
             <Link
               href={CONTACT_LINK.href}
               onClick={closeMenu}
-              className="inline-flex max-h-[46px] min-h-[38px] md:min-h-[40px] xl:min-h-[42px] 2xl:min-h-[44px] 3xl:min-h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-black px-[clamp(18px,1.42vw,27px)] py-[clamp(10px,0.74vw,14px)] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-white hover:bg-primary"
+              className="hidden xl:inline-flex max-h-[46px] min-h-[38px] md:min-h-[40px] xl:min-h-[42px] 2xl:min-h-[44px] 3xl:min-h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-black px-[clamp(18px,1.42vw,27px)] py-[clamp(10px,0.74vw,14px)] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-white hover:bg-primary"
             >
               <span className="text-trim">{CONTACT_LINK.label}</span>
             </Link>
@@ -99,20 +99,32 @@ export default function Header() {
             menuOpen ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0",
           )}
         >
-          <ul className="min-h-0">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.label} className="border-b border-black/10 last:border-b-0">
-                <Link
-                  href={item.href}
-                  onClick={closeMenu}
-                  tabIndex={menuOpen ? 0 : -1}
-                  className="block px-6 py-4 text-16 leading-[1.25] tracking-[-0.02em] uppercase text-black transition-colors hover:text-primary"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="min-h-0">
+            <ul>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.label} className="border-b border-black/10 last:border-b-0">
+                  <Link
+                    href={item.href}
+                    onClick={closeMenu}
+                    tabIndex={menuOpen ? 0 : -1}
+                    className="block px-6 py-4 text-16 leading-[1.25] tracking-[-0.02em] uppercase text-black transition-colors hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="px-6 pt-2 pb-6">
+              <Link
+                href={CONTACT_LINK.href}
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-black px-[27px] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-white transition-colors duration-300 hover:bg-primary"
+              >
+                <span className="text-trim">{CONTACT_LINK.label}</span>
+              </Link>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
