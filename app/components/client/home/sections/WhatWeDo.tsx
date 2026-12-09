@@ -31,7 +31,7 @@ function Card({
       onMouseEnter={onActivate}
       onFocus={onActivate}
       style={{ "--i": index } as CSSProperties}
-      className={cn("relative block overflow-hidden rounded-[10px]", className)}
+      className={cn("relative block cursor-default overflow-hidden rounded-[10px]", className)}
     >
       {/* wipe reveal, alternating from bottom and top */}
       <span
@@ -77,7 +77,7 @@ export default function WhatWeDo({ data }: { data: WhatWeDoData }) {
   const show = useCallback(() => setShown(true), []);
 
   return (
-    <section data-shown={shown} className="group/wwd bg-white pt-30">
+    <section data-shown={shown} className="group/wwd bg-white pt-30 overflow-hidden">
       <div className="container">
         <SectionTitle title={data.title} onReveal={show} lead={1000} className="section-title text-secondary" />
       </div>
@@ -100,8 +100,9 @@ export default function WhatWeDo({ data }: { data: WhatWeDoData }) {
       </div>
 
       {/* below xl */}
-      <div className="container mt-30 xl:hidden">
+      <div className="container mt-40 lg:mt-30 xl:hidden">
         <Swiper
+        className="!overflow-visible"
           spaceBetween={10}
           slidesPerView={1.2}
           breakpoints={{
@@ -115,7 +116,11 @@ export default function WhatWeDo({ data }: { data: WhatWeDoData }) {
               key={item.title}
               className="mr-[10px] w-[calc((100%-2px)/1.2)] sm:w-[calc((100%-8px)/1.8)] md:w-[calc((100%-12px)/2.2)] lg:w-[calc((100%-22px)/3.2)]"
             >
-              <Card item={item} index={index} className="aspect-[432/662]" />
+              <Card
+                item={item}
+                index={index}
+                className="max-md:before:block max-md:before:pt-[calc(100%*1.2/1.1*351/485+15px)] md:h-[clamp(340px,calc(330px+9vw),440px)]"
+              />
             </SwiperSlide>
           ))}
         </Swiper>
