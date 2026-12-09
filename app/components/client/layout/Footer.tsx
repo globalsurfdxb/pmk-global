@@ -46,7 +46,7 @@ export default function Footer() {
                     <Link
                       href={social.href}
                       aria-label={social.label}
-                      className="group flex size-[40px] items-center justify-center rounded-full border border-border-color 3xl:size-[46px]"
+                      className="group flex size-[40px] items-center justify-center rounded-full border border-border-color transition-[scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 3xl:size-[46px]"
                     >
                       {/* SVG as mask for hover colour */}
                       <span
@@ -62,7 +62,7 @@ export default function Footer() {
               <div className="sm:w-0">
                 <Link
                   href={VENDOR_LINK.href}
-                  className="inline-flex max-h-[46px] w-max items-center gap-[10px] rounded-full border border-border-color py-[2.5px] pr-[3px] pl-[14px] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-secondary"
+                  className="group/vendor inline-flex max-h-[46px] w-max items-center gap-[10px] rounded-full border border-border-color transition-[border-color,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary active:scale-95 py-[2.5px] pr-[3px] pl-[14px] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-secondary"
                 >
                   <span className="text-trim whitespace-nowrap">{VENDOR_LINK.label}</span>
                   <span className="flex size-[32px] shrink-0 items-center justify-center rounded-full bg-primary md:size-[35px] 3xl:size-[39px]">
@@ -72,7 +72,7 @@ export default function Footer() {
                       width={15}
                       height={15}
                       aria-hidden
-                      className="size-[12px] md:size-[13px] 3xl:size-[15px]"
+                      className="size-[12px] transition-[rotate,scale] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/vendor:rotate-45 group-hover/vendor:scale-85 md:size-[13px] 3xl:size-[15px]"
                     />
                   </span>
                 </Link>
