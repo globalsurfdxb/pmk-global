@@ -163,7 +163,7 @@ export default function IntroAnimation() {
                   <Image src={src} alt="" fill unoptimized loading="eager" className="object-cover" />
                 )}
                 {/* same bottom shade as the project cards */}
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_36%,rgba(0,0,0,0.7)_100%)]" />
+                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_20%,rgba(0,0,0,0.85)_100%)]" />
               </span>
             </span>
           ))}
@@ -189,7 +189,7 @@ export default function IntroAnimation() {
           {/* the tile's shade, sized to match the tile at fit scale, fading out as the hero opens */}
           <span
             className={cn(
-              "absolute top-1/2 left-1/2 size-[min(100vw,100svh)] -translate-1/2 bg-[linear-gradient(180deg,rgba(0,0,0,0)_36%,rgba(0,0,0,0.7)_100%)] transition-opacity duration-1100",
+              "absolute top-1/2 left-1/2 size-[min(100vw,100svh)] -translate-1/2 bg-[linear-gradient(180deg,rgba(0,0,0,0)_20%,rgba(0,0,0,0.85)_100%)] transition-opacity duration-1100",
               step >= 2 && "opacity-0",
             )}
           />
