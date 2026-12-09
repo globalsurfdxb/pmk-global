@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 // classes for the section: whole section scaled down to the container width with round corners, full size once expanded
 export const expandClass =
-  "overflow-hidden rounded-[50px] scale-(--s) transition-[scale,border-radius] duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)] will-change-transform data-[expanded=true]:scale-100 data-[expanded=true]:rounded-none motion-reduce:transition-none";
+  "overflow-hidden rounded-[clamp(10px,10px+(100vw-390px)*40/1530,50px)] scale-(--s) transition-[scale,border-radius] duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)] will-change-transform data-[expanded=true]:scale-100 data-[expanded=true]:rounded-none motion-reduce:transition-none";
 
 /**
  * Section is scaled down to the container width, then expands to full size once its top is 30% into the screen;
