@@ -23,7 +23,7 @@ const TILES = [
 ];
 const CENTER = 4;
 
-// 1 tiles glide in, 2 hero opens to full screen while side tiles grow and move out, 3 fades into the real hero
+// 1 tiles glide in, 2 hero opens to full screen while side tiles shrink slightly and move out, 3 fades into the real hero
 // each step starts when the previous animation ends, so slow first paints never cut a step short
 const HOLD = 150; // pause after the tiles settle
 const SAFETY = 8000; // finishes anyway if an animation event never fires
@@ -41,9 +41,10 @@ const complete = () => {
 
 // slight overshoot for an elastic settle
 const glide = "transition-[translate] duration-1500 ease-[cubic-bezier(0.25,1.2,0.4,1)]";
-// gaps start wide and close in to the set gap while the row glides
-const breathe = "transition-[translate] duration-1500 ease-[cubic-bezier(0.16,1,0.3,1)]";
-// side tiles move with the hero opening, as if pushed out by it
+// gaps start wide and close in to the set gap while the row glides; an even curve keeps the
+// closing visible on screen instead of finishing while the row is still off to the right
+const breathe = "transition-[translate] duration-1500 ease-[cubic-bezier(0.33,0,0.2,1)]";
+// side tiles move out and shrink slightly with the hero opening, as if pushed out by it
 const push = "transition-[translate,scale] duration-1100 ease-[cubic-bezier(0.76,0,0.24,1)]";
 
 export default function IntroAnimation() {
@@ -133,7 +134,7 @@ export default function IntroAnimation() {
           onTransitionEnd={(e) => {
             if (e.target === e.currentTarget && step === 1) setTimeout(() => setStep(2), HOLD);
           }}
-          className={cn("flex justify-center gap-(--gap)", glide, step >= 1 ? "translate-x-0" : "translate-x-[calc(var(--w)*13.3+var(--gap)*6)]")}
+          className={cn("flex justify-center gap-(--gap)", glide, step >= 1 ? "translate-x-0" : "translate-x-[calc(var(--w)*11.3+var(--gap)*6)]")}
         >
           {TILES.map((src, i) => (
             <span
@@ -142,14 +143,14 @@ export default function IntroAnimation() {
               className={cn(
                 "size-(--w) shrink-0",
                 breathe,
-                step >= 1 ? "translate-x-0" : "translate-x-[calc((var(--i)-var(--c))*var(--w)*1.5)]",
+                step >= 1 ? "translate-x-0" : "translate-x-[calc((var(--i)-var(--c))*var(--w))]",
               )}
             >
               <span
                 className={cn(
                   "relative block size-full overflow-hidden rounded-[6px]",
                   push,
-                  step >= 2 && i !== CENTER && "translate-x-[calc(var(--side)*50vw)] scale-115",
+                  step >= 2 && i !== CENTER && "translate-x-[calc(var(--side)*50vw)] scale-85",
                 )}
               >
                 {i === CENTER ? (
