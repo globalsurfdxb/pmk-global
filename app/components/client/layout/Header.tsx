@@ -84,7 +84,7 @@ export default function Header() {
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden xl:block 2xl:absolute 2xl:inset-x-0 2xl:mx-auto 2xl:w-fit">
+          <nav aria-label="Main" className="hidden xl:block 3xl:absolute 3xl:inset-x-0 3xl:mx-auto 3xl:w-fit">
             <ul className="flex items-center gap-[clamp(18px,2.9vw-19px,36px)]">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label}>
