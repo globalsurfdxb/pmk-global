@@ -1,37 +1,95 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { expandClass, useExpandOnView } from "@/lib/useExpandOnView";
+import { stripMask } from "@/lib/stripMask";
+import SectionTitle from "../../common/SectionTitle";
 import type { WhyPmkData } from "../types";
 
 const ease = "duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]";
+const INITIAL = 1;
+const SWAP_MS = 1100;
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+const setMask = (img: HTMLImageElement, value: string) => {
+  img.style.maskImage = value;
+  img.style.webkitMaskImage = value;
+};
 
 export default function WhyPmk({ data }: { data: WhyPmkData }) {
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState(INITIAL);
+  const { ref, containerRef, expanded } = useExpandOnView<HTMLElement>();
+  const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const shownIndex = useRef(INITIAL);
+
+  // new background reveals through rising strips over the current one, settling from zoom
+  useEffect(() => {
+    const imgs = imgRefs.current;
+    const base = shownIndex.current;
+    const next = activeIndex;
+    if (next === base) return;
+    shownIndex.current = next;
+
+    imgs.forEach((img, i) => {
+      if (!img) return;
+      img.style.zIndex = i === next ? "2" : i === base ? "1" : "0";
+      img.style.visibility = i === next || i === base ? "visible" : "hidden";
+      if (i !== next) {
+        setMask(img, "none");
+        img.style.scale = "1";
+      }
+    });
+
+    const img = imgs[next];
+    if (!img) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setMask(img, "none");
+      return;
+    }
+
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / SWAP_MS, 1);
+      const e = easeInOut(t);
+      setMask(img, t < 1 ? stripMask(e) : "none");
+      img.style.scale = String(1.25 - 0.25 * e);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [activeIndex]);
 
   return (
-    <section className="relative overflow-hidden text-white max-h-[910px]">
-      {data.tabs.map((tab, index) => (
-        <Image
-          key={tab.image}
-          src={tab.image}
-          alt=""
-          fill
-          sizes="100vw"
-          className={cn(
-            "object-cover transition-opacity",
-            ease,
-            index === activeIndex ? "opacity-100" : "opacity-0",
-          )}
-        />
-      ))}
+    <section
+      ref={ref}
+      data-expanded={expanded}
+      style={{ "--s": 1 } as CSSProperties}
+      className={cn("relative max-h-[910px] text-white", expandClass)}
+    >
+      {/* own stacking layer, so the swap z-index stays below the content */}
+      <div className="absolute inset-0 isolate">
+        {data.tabs.map((tab, index) => (
+          <Image
+            key={tab.image}
+            ref={(el) => {
+              imgRefs.current[index] = el;
+            }}
+            src={tab.image}
+            alt=""
+            fill
+            sizes="100vw"
+            className={cn("object-cover", index !== INITIAL && "invisible")}
+          />
+        ))}
+      </div>
       <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.5)_27.5%,rgba(0,0,0,0.15)_72.63%)]" />
 
-      <div className="pt-100 container relative">
+      <div ref={containerRef} className="pt-100 container relative">
         <div className="lg:px-80">
-          <h2 className="section-title flex flex-wrap items-baseline gap-x-4 3xl:gap-x-[17px]">
-            {data.title}
+          <SectionTitle title={data.title} className="section-title flex flex-wrap items-baseline gap-x-4 3xl:gap-x-[17px]">
             <Image
               src={data.logo}
               alt="PMK Group"
@@ -39,7 +97,7 @@ export default function WhyPmk({ data }: { data: WhyPmkData }) {
               height={30}
               className="h-auto w-[clamp(170px,17.1vw,328px)]"
             />
-          </h2>
+          </SectionTitle>
           <div
             className="text-description mt-20 max-w-[620px]"
             dangerouslySetInnerHTML={{ __html: data.description }}
@@ -65,7 +123,7 @@ export default function WhyPmk({ data }: { data: WhyPmkData }) {
                     onFocus={() => setActiveIndex(index)}
                     onClick={() => setActiveIndex(index)}
                     className={cn(
-                      "relative flex w-full items-center justify-between border-t border-white/30 py-[15.5px] text-left text-23 leading-[1.56521739] tracking-[-0.025em] transition-[padding]",
+                      "relative flex w-full items-center justify-between border-t border-white/30 py-[15.5px] text-left text-23 leading-[1.56521739] tracking-[-0.025em] transition-[padding,font-weight]",
                       "last:border-b",
                       "before:absolute before:top-1/2 before:left-0 before:h-[clamp(26px,2.625vw,42px)] before:w-[3px] before:-translate-y-1/2 before:origin-top before:bg-primary before:transition-[scale] before:duration-700 before:ease-[cubic-bezier(0.65,0,0.35,1)]",
                       ease,
@@ -79,7 +137,10 @@ export default function WhyPmk({ data }: { data: WhyPmkData }) {
                       width={26}
                       height={23}
                       aria-hidden
-                      className={cn("mr-[9.71px] shrink-0 transition-opacity", ease, active ? "opacity-100" : "opacity-0")}
+                      className={cn(
+                        "mr-[9.71px] shrink-0 transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.34,1.8,0.64,1)] motion-reduce:transition-none",
+                        active ? "translate-x-0 opacity-100" : "-translate-x-[14px] opacity-0",
+                      )}
                     />
                   </button>
                 );
@@ -96,14 +157,12 @@ export default function WhyPmk({ data }: { data: WhyPmkData }) {
                     id={`why-pmk-panel-${index}`}
                     aria-labelledby={`why-pmk-tab-${index}`}
                     aria-hidden={!active}
-                    className={cn(
-                      "[grid-area:1/1] transition-opacity",
-                      ease,
-                      active ? "opacity-100" : "pointer-events-none opacity-0",
-                    )}
+                    data-active={active}
+                    className={cn("group/panel [grid-area:1/1]", !active && "pointer-events-none")}
                   >
-                    <h3 className="text-35 leading-[1.22857143] text-white -tracking-[0.025em] font-semibold">{tab.title}</h3>
-                    <p className="mt-20 3xl:mt-[23px] max-w-[36ch] text-18 leading-[1.55555556] -tracking-[0.025em]">{tab.description}</p>
+                    {/* old text leaves first, new text rises in after it, so they never overlap */}
+                    <h3 className="translate-y-[16px] opacity-0 transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.4,0,1,1)] group-data-[active=true]/panel:translate-y-0 group-data-[active=true]/panel:opacity-100 group-data-[active=true]/panel:delay-300 group-data-[active=true]/panel:duration-700 group-data-[active=true]/panel:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none text-35 leading-[1.22857143] text-white -tracking-[0.025em] font-semibold">{tab.title}</h3>
+                    <p className="translate-y-[16px] opacity-0 transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.4,0,1,1)] group-data-[active=true]/panel:translate-y-0 group-data-[active=true]/panel:opacity-100 group-data-[active=true]/panel:delay-400 group-data-[active=true]/panel:duration-700 group-data-[active=true]/panel:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none mt-20 3xl:mt-[23px] max-w-[36ch] text-18 leading-[1.55555556] -tracking-[0.025em]">{tab.description}</p>
                   </div>
                 );
               })}

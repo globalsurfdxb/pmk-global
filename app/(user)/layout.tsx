@@ -8,7 +8,7 @@ import Footer from "../components/client/layout/Footer";
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: "variable",
 });
 
 export const metadata: Metadata = {
