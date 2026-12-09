@@ -29,26 +29,52 @@ const WORD = "inline-block whitespace-nowrap";
 const CHAR =
   "inline-block translate-y-[0.25em] opacity-0 group-data-[blur=true]/title:blur-[8px] transition-[translate,opacity,filter] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] delay-[calc(var(--d)+var(--i)*var(--s))] group-data-[shown=true]/title:translate-y-0 group-data-[shown=true]/title:opacity-100 group-data-[shown=true]/title:blur-none motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:blur-none motion-reduce:transition-none";
 
-// splits text into letters, keeping HTML tags
+// splits text into letters, keeping HTML tags; a word stays unbreakable even across tags (e.g. "Market<span>?</span>")
 const splitChars = (html: string) => {
   let count = 0;
-  const out = html
-    .split(/(<[^>]+>)/)
-    .map((part) =>
-      part.startsWith("<")
-        ? part
-        : part
-            .split(/(\s+)/)
-            .map((token) =>
-              token && !/^\s+$/.test(token)
-                ? `<span class="${WORD}">${(token.match(/&[^;\s]+;|[\s\S]/gu) ?? [])
-                    .map((char) => `<span class="${CHAR}" style="--i:${count++}">${char}</span>`)
-                    .join("")}</span>`
-                : token,
-            )
-            .join(""),
-    )
-    .join("");
+  let out = "";
+  let inWord = false;
+  const open: string[] = []; // tags open at this point, reopened inside each new word
+
+  const closeWord = () => {
+    if (!inWord) return;
+    out += open.map((tag) => `</${tag.match(/^<(\w+)/)?.[1]}>`).reverse().join("") + "</span>";
+    inWord = false;
+  };
+  const openWord = () => {
+    if (inWord) return;
+    out += `<span class="${WORD}">` + open.join("");
+    inWord = true;
+  };
+
+  for (const part of html.split(/(<[^>]+>)/)) {
+    if (!part) continue;
+    if (part.startsWith("<")) {
+      // block tags end the word and stay outside it
+      if (/^<\/?(p|div|br|ul|ol|li|h[1-6])\b/i.test(part)) {
+        closeWord();
+        out += part;
+        continue;
+      }
+      if (part.startsWith("</")) open.pop();
+      else if (!part.endsWith("/>")) open.push(part);
+      if (inWord) out += part;
+      continue;
+    }
+    for (const token of part.split(/(\s+)/)) {
+      if (!token) continue;
+      if (/^\s+$/.test(token)) {
+        closeWord();
+        out += token;
+        continue;
+      }
+      openWord();
+      out += (token.match(/&[^;\s]+;|[\s\S]/gu) ?? [])
+        .map((char) => `<span class="${CHAR}" style="--i:${count++}">${char}</span>`)
+        .join("");
+    }
+  }
+  closeWord();
   return { html: out, count };
 };
 
