@@ -20,11 +20,13 @@ export default function Hero({ data }: { data: HeroData }) {
   const [buttonShown, setButtonShown] = useState(false);
   const showButton = useCallback(() => setButtonShown(true), []);
   const pin = useRef(1);
+  // shrink-on-scroll is md+ only; phones get a plain full-height hero
+  const shrink = useRef(false);
   const progress = useRef(-1);
 
   // writes the shrink progress only when it changes
   const update = (scroll: number) => {
-    const p = Math.min(Math.max(scroll / pin.current, 0), 1);
+    const p = shrink.current ? Math.min(Math.max(scroll / pin.current, 0), 1) : 0;
     if (p === progress.current) return;
     progress.current = p;
     sectionRef.current?.style.setProperty("--p", p.toFixed(4));
@@ -38,6 +40,7 @@ export default function Hero({ data }: { data: HeroData }) {
     if (!section || !sticky || !container) return;
 
     const measure = () => {
+      shrink.current = window.matchMedia("(min-width: 768px)").matches;
       pin.current = Math.max(section.offsetHeight - sticky.offsetHeight, 1);
       const left = container.getBoundingClientRect().left + parseFloat(getComputedStyle(container).paddingLeft);
       section.style.setProperty("--side", `${left}px`);
@@ -79,11 +82,11 @@ export default function Hero({ data }: { data: HeroData }) {
     <section
       ref={sectionRef}
       style={{ "--p": 0, "--side": "0px" } as CSSProperties}
-      className="relative h-[140svh] min-h-[800px]"
+      className="relative h-svh min-h-[560px] md:h-[140svh] md:min-h-[800px] [--inset:clamp(16px,16px+(100vw-390px)*34/1530,50px)] [--radius:clamp(10px,10px+(100vw-390px)*40/1530,50px)]"
     >
       <div ref={stickyRef} className="sticky top-0 h-svh min-h-[560px] overflow-hidden">
         {/* shrinks into the container as you scroll */}
-        <div className="absolute inset-0 transform-gpu [clip-path:inset(calc(var(--p)*50px)_calc(var(--p)*var(--side))_round_calc(var(--p)*50px))]">
+        <div className="absolute inset-0 transform-gpu [clip-path:inset(calc(var(--p)*var(--inset))_calc(var(--p)*var(--side))_round_calc(var(--p)*var(--radius)))]">
           {data.poster && (
             <Image
               src={data.poster}
@@ -114,7 +117,7 @@ export default function Hero({ data }: { data: HeroData }) {
         </div>
 
         <div ref={containerRef} className="container relative z-10 flex h-full flex-col justify-end pb-120 text-white">
-          <div data-shown={buttonShown} className="group/hero translate-x-[calc(var(--p)*clamp(24px,4.2vw,80px))] transform-gpu">
+          <div data-shown={buttonShown} className="group/hero pr-[calc(clamp(24px,4.2vw,80px)*2)] translate-x-[calc(var(--p)*clamp(24px,4.2vw,80px))] translate-y-[calc(var(--p)*var(--inset)*-1)] transform-gpu">
             <SectionTitle
               as="h1"
               title={data.title}
