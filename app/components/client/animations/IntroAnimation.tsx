@@ -8,17 +8,18 @@ import { cn } from "@/lib/utils";
 const INTRO_ENABLED = process.env.NEXT_PUBLIC_ENABLE_INTRO !== "false";
 
 const HERO = "/assets/images/home/hero/hero-poster.jpeg";
-// centre tile is the hero; it expands into the real hero underneath
+// centre tile is the full hero poster, which expands into the real hero underneath;
+// side tiles are 420px square WebP thumbnails made from the section images
 const TILES = [
-  "/assets/images/home/whatWeDo/contracting.jpg",
-  "/assets/images/home/whatWeDo/technical-services.jpg",
-  "/assets/images/home/projects/pr-1.jpg",
-  "/assets/images/home/projects/pr-2.jpg",
+  "/assets/images/intro/contracting.webp",
+  "/assets/images/intro/technical-services.webp",
+  "/assets/images/intro/pr-1.webp",
+  "/assets/images/intro/pr-2.webp",
   HERO,
-  "/assets/images/home/projects/mixed-use-development.jpg",
-  "/assets/images/home/projects/logistics-warehouse.jpg",
-  "/assets/images/home/whatWeDo/modular-transport.jpg",
-  "/assets/images/home/whatWeDo/joinery-industry.jpg",
+  "/assets/images/intro/mixed-use-development.webp",
+  "/assets/images/intro/logistics-warehouse.webp",
+  "/assets/images/intro/modular-transport.webp",
+  "/assets/images/intro/joinery-industry.webp",
 ];
 const CENTER = 4;
 
@@ -159,7 +160,7 @@ export default function IntroAnimation() {
                     </span>
                   </span>
                 ) : (
-                  <Image src={src} alt="" fill sizes="170px" className="object-cover" />
+                  <Image src={src} alt="" fill unoptimized loading="eager" className="object-cover" />
                 )}
                 {/* same bottom shade as the project cards */}
                 <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_36%,rgba(0,0,0,0.7)_100%)]" />
