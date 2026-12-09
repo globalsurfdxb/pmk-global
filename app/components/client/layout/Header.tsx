@@ -67,12 +67,14 @@ export default function Header() {
     />
     <header
       className={cn(
-        "fixed inset-x-0 top-[clamp(16px,2.1vw,40px)] z-50 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]",
+        "pointer-events-none fixed inset-x-0 top-[clamp(16px,2.1vw,40px)] z-50 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]",
         hidden && !menuOpen && "-translate-y-[calc(100%+clamp(16px,2.1vw,40px))]",
       )}
     >
+      {/* the hidden mobile menu still takes up height here, so this box would sit invisibly over the
+          page and swallow clicks and drags; only the bar and the open menu take pointer events */}
       <div className="container">
-        <div className="relative flex items-center justify-between rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,0.08)] py-[5px] pr-[6px] pl-[clamp(16px,1.58vw,30px)]">
+        <div className="pointer-events-auto relative flex items-center justify-between rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,0.08)] py-[5px] pr-[6px] pl-[clamp(16px,1.58vw,30px)]">
           <Link href="/" onClick={closeMenu} aria-label="PMK Group home" className="shrink-0">
             <Image
               src="/assets/logos/logo-color.svg"
@@ -149,7 +151,7 @@ export default function Header() {
             "group/menu invisible mt-2 max-h-[calc(100svh-clamp(16px,2.1vw,40px)-70px)] overflow-y-auto overscroll-contain rounded-[10px] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.15)] xl:hidden",
             "[clip-path:inset(0_0_100%_0_round_10px)] transition-[clip-path,visibility] duration-700",
             ease,
-            "data-[open=true]:visible data-[open=true]:[clip-path:inset(0_0_0_0_round_10px)]",
+            "data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:[clip-path:inset(0_0_0_0_round_10px)]",
           )}
         >
           <ul className="px-[clamp(20px,5vw,32px)] pt-[clamp(10px,2vw,18px)]">
