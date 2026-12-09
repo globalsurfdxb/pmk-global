@@ -1,4 +1,9 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import {
   FOOTER_ADDRESSES,
@@ -14,33 +19,105 @@ const labelClass = "text-18 font-semibold uppercase leading-[1.66666667] trackin
 
 const columns = "lg:grid lg:grid-cols-[55fr_45fr] min-[1900px]:grid-cols-[calc(56%+10px)_1fr]";
 const rightColumn = "lg:pl-[clamp(30px,2.9vw,56px)]";
+const ease = "duration-400 ease-[cubic-bezier(0.4,0,0.2,1)]";
 
 export default function Footer() {
   const [user, domain] = FOOTER_CONTACT.email.split("@");
+  // open accordion menu below lg
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const lenis = useLenis();
+  const follow = useRef(0);
+
+  // while a menu opens, lift the page with it if its links would land below the screen
+  const toggle = (index: number, open: boolean) => {
+    setOpenIndex(open ? null : index);
+    cancelAnimationFrame(follow.current);
+    if (open) return;
+    const panel = document.getElementById(`footer-menu-${index}`);
+    if (!panel) return;
+    let start = 0;
+    const step = (time: number) => {
+      start ||= time;
+      const overflow = panel.getBoundingClientRect().bottom + 24 - window.innerHeight;
+      if (overflow > 0) {
+        if (lenis) {
+          lenis.resize();
+          lenis.scrollTo(lenis.scroll + overflow, { immediate: true });
+        } else {
+          window.scrollBy(0, overflow);
+        }
+      }
+      if (time - start < 500) follow.current = requestAnimationFrame(step); // panel transition (400ms) + margin
+    };
+    follow.current = requestAnimationFrame(step);
+  };
 
   return (
     <footer className="bg-white text-text-color">
       <div className="container">
-        <div className={`pt-100 pb-80 ${columns}`}>
-          <div className="grid grid-cols-2 content-between gap-x-80 3xl:gap-x-90 gap-y-100 min-[1900px]:gap-y-[109px]  sm:grid-cols-[repeat(3,max-content)] min-[1900px]:grid-cols-[306px_max-content_max-content] lg:pr-[clamp(30px,2.9vw,56px)]">
-            {FOOTER_MENUS.map((menu) => (
-              <nav key={menu.heading} aria-label={menu.heading} className="w-fit">
-                <h2 className={headingClass}>{menu.heading}</h2>
-                <ul className="mt-[clamp(16px,1.37vw,26px)] text-18 leading-[2] tracking-[-0.025em]">
-                  {menu.items.map((item) => (
-                    <li key={item.label}>
-                      <Link href={item.href} className="transition-colors duration-300 hover:text-primary">
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
+        <div className={`pt-100 pb-80 max-lg:flex max-lg:flex-col ${columns}`}>
+          <div className="flex flex-col lg:grid lg:content-between lg:gap-x-80 lg:gap-y-100 lg:grid-cols-[repeat(3,max-content)] lg:pr-[clamp(30px,2.9vw,56px)] 3xl:gap-x-90 min-[1900px]:grid-cols-[306px_max-content_max-content] min-[1900px]:gap-y-[109px]">
+            {/* below lg each menu is an accordion (one open at a time); lg+ shows plain columns */}
+            {FOOTER_MENUS.map((menu, index) => {
+              const open = openIndex === index;
+              const panelId = `footer-menu-${index}`;
+              return (
+                <nav
+                  key={menu.heading}
+                  aria-label={menu.heading}
+                  className="max-lg:border-b max-lg:border-border-color/50 max-lg:first:border-t lg:w-fit"
+                >
+                  <h2 className={headingClass}>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={panelId}
+                      onClick={() => toggle(index, open)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-20 py-20 text-left uppercase lg:hidden"
+                    >
+                      {menu.heading}
+                      {/* plus that turns into a minus */}
+                      <span aria-hidden className="relative size-3.5 shrink-0">
+                        <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-secondary" />
+                        <span
+                          className={cn(
+                            "absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-secondary transition-transform",
+                            ease,
+                            open && "rotate-90",
+                          )}
+                        />
+                      </span>
+                    </button>
+                    <span className="max-lg:hidden">{menu.heading}</span>
+                  </h2>
+                  {/* 0fr → 1fr animates the height; invisible keeps closed links out of the tab order */}
+                  <div
+                    id={panelId}
+                    className={cn(
+                      "grid transition-[grid-template-rows,visibility] lg:visible lg:grid-rows-[1fr]",
+                      ease,
+                      open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <ul className="text-18 leading-[2] tracking-[-0.025em] max-lg:pb-20 lg:mt-[clamp(16px,1.37vw,26px)]">
+                        {menu.items.map((item) => (
+                          <li key={item.label}>
+                            <Link href={item.href} className="transition-colors duration-300 hover:text-primary">
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </nav>
+              );
+            })}
 
             {/* subgrid row; w-0 keeps it from widening columns */}
-            <div className="col-span-full flex flex-wrap items-center gap-30 sm:grid sm:grid-cols-subgrid sm:gap-x-90">
-              <ul className="flex gap-[6.44px] sm:w-0">
+            <div className="col-span-full flex flex-wrap items-center gap-30 max-lg:mt-40 lg:grid lg:grid-cols-subgrid lg:gap-x-80 3xl:gap-x-90">
+              <ul className="flex gap-[6.44px] lg:w-0">
                 {SOCIAL_LINKS.map((social) => (
                   <li key={social.label}>
                     <Link
@@ -59,7 +136,7 @@ export default function Footer() {
                 ))}
               </ul>
 
-              <div className="sm:w-0">
+              <div className="lg:w-0">
                 <Link
                   href={VENDOR_LINK.href}
                   className="group/vendor inline-flex max-h-[46px] w-max items-center gap-[10px] rounded-full border border-border-color transition-[border-color,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary active:scale-95 py-[2.5px] pr-[3px] pl-[14px] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-secondary"
@@ -80,7 +157,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className={`mt-60 flex flex-col border-t border-border-color/50 pt-60 lg:mt-0 lg:border-t-0 lg:border-l lg:pt-0 ${rightColumn}`}>
+          {/* below lg the logo + contact block leads, the menus follow */}
+          <div className={`flex flex-col max-lg:order-first max-lg:mb-60 lg:border-l lg:border-border-color/50 ${rightColumn}`}>
             <Link href="/" aria-label="PMK Group home">
               <Image
                 src="/assets/logos/logo-color.svg"
@@ -91,7 +169,7 @@ export default function Footer() {
               />
             </Link>
 
-            <div className="mt-50 grid gap-30 3xl:gap-60 min-[1900px]:gap-[68px] sm:grid-cols-[repeat(2,auto)] sm:justify-start">
+            <div className="mt-50 grid gap-30 3xl:gap-60 min-[1900px]:gap-[68px] sm:grid-cols-[repeat(2,auto)] sm:justify-start lg:grid-cols-1 xl:grid-cols-[repeat(2,auto)]">
               {FOOTER_ADDRESSES.map((item) => (
                 <div key={item.heading}>
                   <h2 className={headingClass}>{item.heading}</h2>
