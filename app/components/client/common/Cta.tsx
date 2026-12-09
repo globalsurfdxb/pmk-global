@@ -1,4 +1,10 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import { cn } from "@/lib/utils";
+import { expandClass, useExpandOnView } from "@/lib/useExpandOnView";
 import RoundButton from "./RoundButton";
+import SectionTitle from "./SectionTitle";
 
 export type CtaData = {
   title: string;
@@ -7,11 +13,18 @@ export type CtaData = {
 };
 
 export default function Cta({ data }: { data: CtaData }) {
+  const { ref, containerRef, expanded } = useExpandOnView<HTMLElement>();
+
   return (
-    <section className="bg-black py-100 3xl:pt-[113px] 3xl:pb-[112px]  text-white">
-      <div className="container grid items-center gap-50 lg:grid-cols-12">
+    <section
+      ref={ref}
+      data-expanded={expanded}
+      style={{ "--s": 1 } as CSSProperties}
+      className={cn("bg-black py-100 3xl:pt-[113px] 3xl:pb-[112px] text-white", expandClass)}
+    >
+      <div ref={containerRef} className="container grid items-center gap-50 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h2 className="section-title">{data.title}</h2>
+          <SectionTitle title={data.title} className="section-title" />
           <p className="text-description max-w-[520px] text-white/70 mt-30">{data.description}</p>
         </div>
         <RoundButton
