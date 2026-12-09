@@ -117,13 +117,14 @@ export default function IntroAnimation() {
         className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-[92vw] -translate-1/2 opacity-[0.03] brightness-0"
       />
 
+      {/* row starts fully past the window's right edge (first tile included), so nothing shows at first */}
       {/* window with faded edges, cutting into the outer tiles */}
       <div className="w-[calc(var(--w)*4.6+var(--gap)*4)] max-w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_16%,black_84%,transparent)]">
         <div
           onTransitionEnd={(e) => {
             if (e.target === e.currentTarget && step === 1) setTimeout(() => setStep(2), HOLD);
           }}
-          className={cn("flex justify-center gap-(--gap)", glide, step >= 1 ? "translate-x-0" : "translate-x-[70vw]")}
+          className={cn("flex justify-center gap-(--gap)", glide, step >= 1 ? "translate-x-0" : "translate-x-[calc(var(--w)*13.3+var(--gap)*6)]")}
         >
           {TILES.map((src, i) => (
             <span
@@ -132,7 +133,7 @@ export default function IntroAnimation() {
               className={cn(
                 "size-(--w) shrink-0",
                 breathe,
-                step >= 1 ? "translate-x-0" : "translate-x-[calc((var(--i)-var(--c))*var(--w)*0.9)]",
+                step >= 1 ? "translate-x-0" : "translate-x-[calc((var(--i)-var(--c))*var(--w)*1.5)]",
               )}
             >
               <span
