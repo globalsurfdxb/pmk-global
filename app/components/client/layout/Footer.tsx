@@ -99,7 +99,9 @@ export default function Footer() {
                       open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
                     )}
                   >
-                    <div className="overflow-hidden">
+                    {/* clips only while the accordion animates; lg+ columns are fit to their longest link,
+                        so clipping there would cut off the hover scale */}
+                    <div className="overflow-hidden lg:overflow-visible">
                       <ul className="text-18 leading-[2] tracking-[-0.025em] max-lg:pb-20 lg:mt-[clamp(16px,1.37vw,26px)]">
                         {menu.items.map((item) => (
                           <li key={item.label}>
