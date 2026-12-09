@@ -72,7 +72,7 @@ export default function Header() {
             <Link
               href={CONTACT_LINK.href}
               onClick={closeMenu}
-              className="hidden xl:inline-flex max-h-[46px] min-h-[38px] md:min-h-[40px] xl:min-h-[42px] 2xl:min-h-[44px] 3xl:min-h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-black px-[clamp(18px,1.42vw,27px)] py-[clamp(10px,0.74vw,14px)] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-white hover:bg-primary"
+              className="hidden xl:inline-flex max-h-[46px] min-h-[38px] md:min-h-[40px] xl:min-h-[42px] 2xl:min-h-[44px] 3xl:min-h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-black px-[clamp(18px,1.42vw,27px)] py-[clamp(10px,0.74vw,14px)] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-white transition-[background-color,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary active:scale-95"
             >
               <span className="text-trim">{CONTACT_LINK.label}</span>
             </Link>
@@ -83,7 +83,7 @@ export default function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="relative flex size-[38px] cursor-pointer items-center justify-center xl:hidden"
+              className="relative flex size-[38px] cursor-pointer items-center justify-center transition-[scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 xl:hidden"
             >
               <span className={cn("absolute h-[1.5px] w-[20px] bg-black", menuOpen ? "rotate-45" : "-translate-y-[4px]")} />
               <span className={cn("absolute h-[1.5px] w-[20px] bg-black", menuOpen ? "-rotate-45" : "translate-y-[4px]")} />
@@ -119,7 +119,7 @@ export default function Header() {
                 href={CONTACT_LINK.href}
                 onClick={closeMenu}
                 tabIndex={menuOpen ? 0 : -1}
-                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-black px-[27px] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-white transition-colors duration-300 hover:bg-primary"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-black px-[27px] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-white transition-[background-color,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary active:scale-95"
               >
                 <span className="text-trim">{CONTACT_LINK.label}</span>
               </Link>

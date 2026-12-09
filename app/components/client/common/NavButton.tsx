@@ -25,7 +25,7 @@ export default function NavButton({
       className={cn(
         "group inline-flex cursor-pointer items-center justify-center rounded-full border border-border-color",
         "min-h-[34px] min-w-[64px] md:min-h-[38px] md:min-w-[74px] 3xl:min-h-[42px] 3xl:min-w-[85px]",
-        "transition-opacity duration-300 disabled:cursor-not-allowed disabled:opacity-40",
+        "transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none",
         btnClass,
       )}
     >
