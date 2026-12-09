@@ -103,7 +103,7 @@ export default function Footer() {
                       <ul className="text-18 leading-[2] tracking-[-0.025em] max-lg:pb-20 lg:mt-[clamp(16px,1.37vw,26px)]">
                         {menu.items.map((item) => (
                           <li key={item.label}>
-                            <Link href={item.href} className="transition-colors duration-300 hover:text-primary">
+                            <Link href={item.href} className="inline-block origin-left transition-[color,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-103 hover:text-primary active:scale-97">
                               {item.label}
                             </Link>
                           </li>

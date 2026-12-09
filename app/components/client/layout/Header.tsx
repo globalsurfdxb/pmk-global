@@ -90,7 +90,7 @@ export default function Header() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="whitespace-nowrap text-16 leading-[1.25] tracking-[-0.02em] uppercase text-black transition-colors duration-300 hover:text-primary"
+                    className="inline-block whitespace-nowrap text-16 leading-[1.25] tracking-[-0.02em] uppercase text-black transition-[color,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-103 hover:text-primary active:scale-97"
                   >
                     {item.label}
                   </Link>
