@@ -34,7 +34,7 @@ export default function Projects({ data }: { data: ProjectsData }) {
         </div>
 
         <Swiper
-          className="mt-40 lg:mt-60 !overflow-visible"
+          className="mt-40 lg:mt-60 max-lg:!overflow-visible"
           spaceBetween={15}
           slidesPerView={1.1}
           speed={800}
@@ -46,8 +46,8 @@ export default function Projects({ data }: { data: ProjectsData }) {
             setSwiper(s);
             syncEdges(s);
           }}
-          onSlideChange={syncEdges}
-          onResize={syncEdges}
+          // progress fires on every position change (drag, nav, resize, breakpoint), so the buttons never go stale
+          onProgress={syncEdges}
         >
           {data.items.map((item, i) => (
             // pre-sized to match Swiper (no flash before init)
@@ -57,8 +57,12 @@ export default function Projects({ data }: { data: ProjectsData }) {
             >
               <Link
                 href={item.link}
+                // block every native drag (link, image, selected text): Chrome cancels the pointer for it,
+                // and Swiper ignores pointercancel outside Safari, so the slider would stay stuck mid-drag
+                draggable={false}
+                onDragStart={(e) => e.preventDefault()}
                 style={{ "--i": i } as CSSProperties}
-                className="group/card relative block aspect-[485/351] max-md:aspect-auto max-md:before:block max-md:before:pt-[calc(100%*351/485+15px)] overflow-hidden rounded-[10px] text-white translate-y-[140px] scale-[0.9] opacity-0 transition-[translate,scale,opacity] delay-[calc(var(--i)*160ms)] ease-[cubic-bezier(0.16,1,0.3,1)] [transition-duration:1400ms,1400ms,700ms] group-data-[shown=true]/pr:translate-y-0 group-data-[shown=true]/pr:scale-100 group-data-[shown=true]/pr:opacity-100 min-[1900px]:min-h-[650px] motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none"
+                className="group/card relative block select-none aspect-[485/351] max-md:aspect-auto max-md:before:block max-md:before:pt-[calc(100%*351/485+15px)] overflow-hidden rounded-[10px] text-white translate-y-[140px] scale-[0.9] opacity-0 transition-[translate,scale,opacity] delay-[calc(var(--i)*160ms)] ease-[cubic-bezier(0.16,1,0.3,1)] [transition-duration:1400ms,1400ms,700ms] group-data-[shown=true]/pr:translate-y-0 group-data-[shown=true]/pr:scale-100 group-data-[shown=true]/pr:opacity-100 min-[1900px]:min-h-[650px] motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none"
               >
                 {/* card rises and scales up into place, photo settles from a deeper zoom */}
                 <span className="absolute inset-0 scale-[1.35] transition-[scale] delay-[calc(var(--i)*160ms)] duration-1800 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[shown=true]/pr:scale-100 motion-reduce:scale-100 motion-reduce:transition-none">
