@@ -3,19 +3,16 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface RoundButtonProps {
-  /** Visible text when showLabel is set, otherwise the accessible name */
   label: string;
   showLabel?: boolean;
-  /** light: white ring for dark backgrounds, dark: muted ring for light backgrounds */
   variant?: "light" | "dark";
-  /** lg: 133px circle (hero, Read More), sm: 47px circle (inline links like See All Projects) */
   size?: "lg" | "sm";
   link?: string;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
   icon?: string;
   btnClass?: string;
-  /** Extra classes for the circle, e.g. border-border-color to change the ring colour */
+  /** extra classes for the circle */
   ringClass?: string;
   iconClass?: string;
 }
@@ -35,7 +32,6 @@ export default function RoundButton({
 }: RoundButtonProps) {
   const content = (
     <>
-      {/* lg: 133px circle / 30px arrow from 3xl, sm: 47px / 15px; both scaled down per breakpoint */}
       <span
         className={cn(
           "inline-flex shrink-0 items-center justify-center rounded-full border",

@@ -14,7 +14,7 @@ export default function WhoWeAre({ data }: { data: WhoWeAreData }) {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6 3xl:max-w-[1049px]">
-            {/* CMS editor HTML: styling comes from classes in the content; <p>s flow as one paragraph */}
+            {/* CMS HTML */}
             <div
               className="section-title text-secondary [&_p]:inline [&_p+p]:before:content-['_']"
               dangerouslySetInnerHTML={{ __html: data.statement }}

@@ -34,7 +34,7 @@ function Card({
         sizes="(min-width: 1280px) 35vw, (min-width: 768px) 45vw, 85vw"
         className="object-cover"
       />
-      {/* gradients can't transition, so the two overlays cross-fade */}
+      {/* gradient cross-fade */}
       <span
         className={cn(
           "absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_48.64%,rgba(0,0,0,0.75)_100%)] transition-opacity duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]",
@@ -53,7 +53,6 @@ function Card({
 }
 
 export default function WhatWeDo({ data }: { data: WhatWeDoData }) {
-  // xl+: one card is always active (2nd by default, as in the design); hovering another makes it active
   const [activeIndex, setActiveIndex] = useState(1);
 
   return (
@@ -62,7 +61,7 @@ export default function WhatWeDo({ data }: { data: WhatWeDoData }) {
         <h2 className="section-title text-secondary">{data.title}</h2>
       </div>
 
-      {/* xl+: full width, no gaps; active card expands (625 vs 432 at 1920), the rest shrink */}
+      {/* xl+ */}
       <div className="mt-30 hidden h-[clamp(440px,34.5vw,662px)] xl:flex">
         {data.items.map((item, index) => (
           <Card
@@ -78,7 +77,7 @@ export default function WhatWeDo({ data }: { data: WhatWeDoData }) {
         ))}
       </div>
 
-      {/* below xl: slider inside the container */}
+      {/* below xl */}
       <div className="container mt-30 xl:hidden">
         <Swiper
           spaceBetween={10}

@@ -8,12 +8,10 @@ import type { WhyPmkData } from "../types";
 const ease = "duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]";
 
 export default function WhyPmk({ data }: { data: WhyPmkData }) {
-  // One tab is always active (2nd by default, as in the design); hovering another makes it active
   const [activeIndex, setActiveIndex] = useState(1);
 
   return (
     <section className="relative overflow-hidden text-white max-h-[910px]">
-      {/* full-width backgrounds, cross-faded per tab */}
       {data.tabs.map((tab, index) => (
         <Image
           key={tab.image}
@@ -88,7 +86,6 @@ export default function WhyPmk({ data }: { data: WhyPmkData }) {
               })}
             </div>
 
-            {/* panels share one grid cell and cross-fade */}
             <div className="grid lg:col-span-5 lg:col-start-8 ml-0.5">
               {data.tabs.map((tab, index) => {
                 const active = index === activeIndex;

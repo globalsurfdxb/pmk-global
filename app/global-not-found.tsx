@@ -6,8 +6,7 @@ import Footer from "./components/client/layout/Footer";
 import LenisProvider from "./components/client/layout/LenisProvider";
 import NotFoundContent from "./components/client/common/NotFoundContent";
 
-// Any URL that matches no route. The root layout sits in the (user) route group, so there is no
-// app/layout.tsx to host a 404; this page bypasses layouts and brings its own font, styles and chrome.
+// 404 for unmatched URLs (root layout is inside a route group)
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],

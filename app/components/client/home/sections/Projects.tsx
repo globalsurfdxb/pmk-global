@@ -47,8 +47,7 @@ export default function Projects({ data }: { data: ProjectsData }) {
           onResize={syncEdges}
         >
           {data.items.map((item) => (
-            // pre-sized to Swiper's own maths, (100% − (perView − 1) × gap) / perView, so there is no
-            // full-width flash before Swiper initialises; Swiper's inline sizes take over after that
+            // pre-sized to match Swiper (no flash before init)
             <SwiperSlide
               key={item.title}
               className="mr-[15px] w-[calc((100%-1.5px)/1.1)] md:mr-[20px] md:w-[calc((100%-10px)/1.5)] lg:mr-[28px] lg:w-[calc((100%-28px)/2)]"

@@ -9,7 +9,7 @@ export type HeroData = {
 export type WhoWeAreData = {
   label: string;
   description: string;
-  /** CMS editor HTML; styling via class attributes in the content */
+  /** CMS HTML */
   statement: string;
   stats: { value: string; suffix: string; label: string }[];
   button: { link: string; label: string };
@@ -21,7 +21,7 @@ export type WhatWeDoData = {
 };
 
 export type MarketsData = {
-  /** CMS editor HTML; styling via class attributes in the content */
+  /** CMS HTML */
   title: string;
   items: { title: string; image: string; list: string[] }[];
 };
@@ -29,7 +29,7 @@ export type MarketsData = {
 export type WhyPmkData = {
   title: string;
   logo: string;
-  /** CMS editor HTML; styling via class attributes in the content */
+  /** CMS HTML */
   description: string;
   tabs: { label: string; title: string; description: string; image: string }[];
 };

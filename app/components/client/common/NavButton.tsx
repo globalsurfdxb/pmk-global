@@ -5,13 +5,10 @@ interface NavButtonProps {
   direction: "prev" | "next";
   onClick?: () => void;
   disabled?: boolean;
-  /** Accessible name, defaults to Previous / Next */
   label?: string;
   btnClass?: string;
 }
 
-/* 85×42 pill / 27px arrow from 3xl, scaled down per breakpoint.
-   Arrow is black at rest (brightness-0 on the red icon) and its original red on hover. */
 export default function NavButton({
   direction,
   onClick,

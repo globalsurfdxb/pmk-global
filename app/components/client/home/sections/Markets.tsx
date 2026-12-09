@@ -31,7 +31,7 @@ export default function Markets({ data }: { data: MarketsData }) {
               <ul className="relative mt-[clamp(20px,1.84vw,35px)] grid content-start gap-x-30 3xl:gap-x-50 text-16 3xl:text-18 leading-[1.94444444] sm:grid-cols-2 tracking-[-0.025em] lg:row-start-3">
                 {item.list.map((point) => (
                   <li key={point} className="flex gap-[14px]">
-                    {/* box one line tall (1lh), so the 7px dash centres on the first line at any line-height */}
+                    {/* centres dash on first line */}
                     <span aria-hidden className="flex h-[1lh] shrink-0 items-center">
                       <span className="h-[2px] w-[7px] bg-primary" />
                     </span>
