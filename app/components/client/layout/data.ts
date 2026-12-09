@@ -45,18 +45,22 @@ export const FOOTER_MENUS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "#", type: "linkedin" },
-  { label: "Instagram", href: "#", type: "instagram" },
-  { label: "Facebook", href: "#", type: "facebook" },
-  { label: "YouTube", href: "#", type: "youtube" },
-] as const;
+  { label: "LinkedIn", href: "#", icon: "/assets/icons/socials/linkedin.svg" },
+  { label: "Instagram", href: "#", icon: "/assets/icons/socials/insta.svg" },
+  { label: "Facebook", href: "#", icon: "/assets/icons/socials/fb.svg" },
+  { label: "YouTube", href: "#", icon: "/assets/icons/socials/yt.svg" },
+];
 
+// address is CMS editor HTML, rendered with dangerouslySetInnerHTML
 export const FOOTER_ADDRESSES = [
   {
     heading: "Head Office",
-    address: "Jebel Ali Industrial Area, Sheikh Zayed Road PO Box 487475, Dubai, UAE",
+    address: "<p>Jebel Ali Industrial Area, Sheikh Zayed Road PO Box 487475, Dubai, UAE</p>",
   },
-  { heading: "PMK Stores", address: "Warehouse 10, J One Complex Jebel Ali, Dubai, UAE" },
+  {
+    heading: "PMK Stores",
+    address: "<p>Warehouse 10, J One Complex Jebel Ali, Dubai, UAE</p>",
+  },
 ];
 
 export const FOOTER_CONTACT = {
