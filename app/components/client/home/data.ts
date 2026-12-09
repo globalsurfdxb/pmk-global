@@ -64,7 +64,7 @@ export const marketsData: MarketsData = {
 export const whyPmkData: WhyPmkData = {
   title: "Why",
   logo: "/assets/logos/logo-color.svg",
-  description: `We <strong class="font-semibold">don't subcontract</strong> our reputation — the workforce, the plant and the <strong class="font-semibold">accountability</strong> are ours`,
+  description: `We <strong class="font-bold">don't subcontract</strong> our reputation — the workforce, the plant and the <strong class="font-bold">accountability</strong> are ours`,
   tabs: [
     {
       label: "In-house workforce",
@@ -90,7 +90,7 @@ export const whyPmkData: WhyPmkData = {
   ],
 };
 
-// mixed-use-development / logistics-warehouse are placeholder (dummy) projects with Unsplash images
+// dummy projects
 export const projectsData: ProjectsData = {
   title: "Your Projects, Our People — Delivered Across the UAE",
   items: [
