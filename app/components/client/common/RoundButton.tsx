@@ -34,7 +34,7 @@ export default function RoundButton({
     <>
       <span
         className={cn(
-          "inline-flex shrink-0 items-center justify-center rounded-full border",
+          "relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border transition-[scale,border-color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:border-primary group-active/btn:scale-95 motion-reduce:transition-none",
           size === "lg"
             ? "size-[64px] sm:size-[72px] md:size-[84px] lg:size-[96px] xl:size-[110px] 2xl:size-[120px] 3xl:size-[133px]"
             : "size-[38px] md:size-[42px] xl:size-[44px] 3xl:size-[47px]",
@@ -42,6 +42,15 @@ export default function RoundButton({
           ringClass,
         )}
       >
+        {/* primary fill closes in from top and bottom on hover */}
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-0 -z-10 h-full -translate-y-[101%] rounded-b-[40%] bg-primary transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/btn:-translate-y-[15%]"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 -z-10 h-full translate-y-[101%] rounded-t-[40%] bg-primary transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/btn:translate-y-[15%]"
+        />
         <Image
           src={icon}
           alt=""
@@ -49,6 +58,7 @@ export default function RoundButton({
           height={30}
           aria-hidden
           className={cn(
+            "transition-[filter,rotate] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/btn:rotate-45 group-hover/btn:brightness-0 group-hover/btn:invert",
             size === "lg"
               ? "size-[16px] sm:size-[18px] md:size-[20px] lg:size-[22px] xl:size-[25px] 2xl:size-[27px] 3xl:size-[30px]"
               : "size-[12px] md:size-[13px] xl:size-[14px] 3xl:size-[15px]",
@@ -59,7 +69,7 @@ export default function RoundButton({
       {showLabel && (
         <span
           className={cn(
-            "whitespace-nowrap text-16 leading-[1.25] tracking-[-0.02em] uppercase text-trim",
+            "whitespace-nowrap text-16 leading-[1.25] tracking-[-0.02em] uppercase text-trim transition-[translate] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/btn:translate-x-1",
             variant === "light" ? "text-white" : "text-[#333333]",
           )}
         >
@@ -70,7 +80,7 @@ export default function RoundButton({
   );
 
   const className = cn(
-    "inline-flex w-fit items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4",
+    "group/btn inline-flex w-fit items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4",
     size === "lg" ? "gap-4 3xl:gap-[17px]" : "gap-[10px]",
     variant === "light" ? "focus-visible:outline-white" : "focus-visible:outline-secondary",
     btnClass,
