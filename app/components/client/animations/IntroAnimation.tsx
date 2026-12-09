@@ -107,14 +107,22 @@ export default function IntroAnimation() {
         step >= 3 && "opacity-0",
       )}
     >
-      {/* PMK wordmark across the screen in black at 3% */}
+      {/* PMK wordmark across the screen in black at 3%; portrait screens get P/M/K stacked so it clears the card row */}
       <Image
         src="/assets/logos/logo-pmk.svg"
         alt=""
         width={97}
         height={21}
         priority
-        className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-[92vw] -translate-1/2 opacity-[0.03] brightness-0"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-[92vw] max-w-none -translate-1/2 opacity-[0.03] brightness-0 portrait:hidden"
+      />
+      <Image
+        src="/assets/logos/logo-pmk-stacked.svg"
+        alt=""
+        width={32}
+        height={71}
+        priority
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[min(84svh,190vw)] w-auto max-w-none -translate-1/2 opacity-[0.03] brightness-0 landscape:hidden"
       />
 
       {/* row starts fully past the window's right edge (first tile included), so nothing shows at first */}
