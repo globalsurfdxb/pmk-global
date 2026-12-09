@@ -164,6 +164,7 @@ body {
 }
 
 /* ---------- Container ---------- */
+/* from 1440px up: 25px gutters each side, ending at 1850px for 1900px+ */
 .container {
   @apply mx-auto w-full px-[16px] xl:px-[15px];
 }
@@ -221,23 +222,23 @@ body {
 }
 
 @media (min-width: 1500px) {
-  .container { max-width: 1440px; }
+  .container { max-width: 1450px; }
 }
 
 @media (min-width: 1600px) {
-  .container { max-width: 1540px; }
+  .container { max-width: 1550px; }
 }
 
 @media (min-width: 1700px) {
-  .container { max-width: 1640px; }
+  .container { max-width: 1650px; }
 }
 
 @media screen and (min-width: 1800px) {
-  .container { max-width: 1740px; }
+  .container { max-width: 1750px; }
 }
 
 @media screen and (min-width: 1850px) {
-  .container { max-width: 1790px; }
+  .container { max-width: 1800px; }
 }
 
 @media (min-width: 1900px) {
