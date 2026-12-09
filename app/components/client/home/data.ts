@@ -35,7 +35,7 @@ export const whatWeDoData: WhatWeDoData = {
 };
 
 export const marketsData: MarketsData = {
-  title: `Do We Work in Your Market<span class="text-primary">?</span><br />Almost Certainly`,
+  title: `Do We Work in Your Market<span class="text-primary">?</span> Almost Certainly`,
   items: [
     {
       title: "Turnkey Construction Sectors",

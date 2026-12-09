@@ -18,7 +18,7 @@ export default function Markets({ data }: { data: MarketsData }) {
         <SectionTitle title={data.title} onReveal={show} lead={1400} className="section-title text-secondary" />
 
         {/* full width with no gap while the cards open, then settles into the container */}
-        <div className="mx-[calc(50%-50vw)] mt-60 grid gap-0 transition-[margin,gap] delay-500 duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[shown=true]/mk:mx-0 group-data-[shown=true]/mk:gap-30 lg:group-data-[shown=true]/mk:gap-y-0 motion-reduce:mx-0 motion-reduce:gap-30 motion-reduce:transition-none lg:motion-reduce:gap-y-0 lg:min-h-[calc((100cqw-var(--space-30))/2*339/467)] lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto] min-[1900px]:min-h-[650px]">
+        <div className="mx-[calc(50%-50vw)] mt-40 lg:mt-60 grid gap-0 transition-[margin,gap] delay-500 duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[shown=true]/mk:mx-0 group-data-[shown=true]/mk:gap-30 lg:group-data-[shown=true]/mk:gap-y-0 motion-reduce:mx-0 motion-reduce:gap-30 motion-reduce:transition-none lg:motion-reduce:gap-y-0 lg:min-h-[calc((100cqw-var(--space-30))/2*339/467)] lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto] min-[1900px]:min-h-[650px]">
           {data.items.map((item, i) => (
             <article
               key={item.title}
@@ -38,7 +38,7 @@ export default function Markets({ data }: { data: MarketsData }) {
                   {item.title}
                 </span>
               </h3>
-              <ul className="relative mt-[clamp(20px,1.84vw,35px)] grid content-start gap-x-30 3xl:gap-x-50 text-16 3xl:text-18 leading-[1.94444444] sm:grid-cols-2 tracking-[-0.025em] lg:row-start-3">
+              <ul className="relative mt-[clamp(20px,1.84vw,35px)] grid content-start gap-x-30 3xl:gap-x-50 text-16 3xl:text-18 leading-[1.94444444] sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 tracking-[-0.025em] lg:row-start-3">
                 {item.list.map((point, j) => (
                   <li
                     key={point}
