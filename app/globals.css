@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Swiper base styles in the base layer, so Tailwind utilities on slides can override them */
+@import "swiper/css" layer(base);
 
 @theme {
   --breakpoint-*: initial;
@@ -17,6 +19,7 @@
   --color-secondary: var(--secondary);
   --color-border-color: var(--border-color);
   --color-text-color: var(--text-color);
+  --color-cream-background: var(--cream-background);
 
   --spacing-200: var(--space-200);
   --spacing-180: var(--space-180);
@@ -37,6 +40,7 @@
   --text-70: var(--text-70);
   --text-55: var(--text-55);
   --text-50: var(--text-50);
+  --text-35: var(--text-35);
   --text-28: var(--text-28);
   --text-23: var(--text-23);
   --text-18: var(--text-18);
@@ -50,6 +54,7 @@
   --secondary: #333333;
   --border-color: #E9D6D7;
   --text-color: #4B4B4B;
+  --cream-background: #F9F5F5;
 
   /* fluid: 200px → 100px */
   --space-200: clamp(100px, 200px - (1900px - 100vw) / 10, 200px);
@@ -105,6 +110,9 @@
 
   /* 50px → 30px, 50px at 1920px (from Unity) */
   --text-50: clamp(30px, 50px - (1920px - 100vw) / 48, 50px);
+
+  /* fluid: 35px at 1900px → 22px at 420px (linear) */
+  --text-35: clamp(22px, 22px + (100vw - 420px) * 13 / 1480, 35px);
 
   /* fluid: 28px at 1900px → 20px at 420px (linear) */
   --text-28: clamp(20px, 20px + (100vw - 420px) * 8 / 1480, 28px);
