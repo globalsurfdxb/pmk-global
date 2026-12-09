@@ -3,6 +3,7 @@ import { Montserrat } from "next/font/google";
 import "../globals.css";
 import Header from "../components/client/layout/Header";
 import LenisProvider from "../components/client/layout/LenisProvider";
+import Footer from "../components/client/layout/Footer";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -28,6 +29,7 @@ export default function RootLayout({
         <LenisProvider>
           <Header />
           {children}
+          <Footer />
         </LenisProvider>
       </body>
     </html>
