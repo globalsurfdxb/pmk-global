@@ -28,10 +28,14 @@ function Card({
   return (
     <Link
       href={item.link}
+      // block every native drag (link, image, selected text): Chrome cancels the pointer for it,
+      // and Swiper ignores pointercancel outside Safari, so the slider would stay stuck mid-drag
+      draggable={false}
+      onDragStart={(e) => e.preventDefault()}
       onMouseEnter={onActivate}
       onFocus={onActivate}
       style={{ "--i": index } as CSSProperties}
-      className={cn("relative block cursor-default overflow-hidden rounded-[10px]", className)}
+      className={cn("relative block cursor-default select-none overflow-hidden rounded-[10px]", className)}
     >
       {/* wipe reveal, alternating from bottom and top */}
       <span
