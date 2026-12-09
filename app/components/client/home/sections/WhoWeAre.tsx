@@ -6,7 +6,7 @@ export default function WhoWeAre({ data }: { data: WhoWeAreData }) {
   return (
     <section className="overflow-x-clip bg-white text-secondary">
       <div className="container">
-        <div className="section-spacing grid gap-y-50 3xl:gap-x-60 border-b border-border-color lg:grid-cols-12 3xl:flex 3xl:justify-between">
+        <div className="section-spacing grid gap-y-30 lg:gap-y-50 3xl:gap-x-60 border-b border-border-color lg:grid-cols-12 3xl:flex 3xl:justify-between">
           <div className="lg:col-span-4 mt-2.5">
             <SectionTitle title={data.label} className="text-23 font-semibold leading-[1.30434783] uppercase -tracking-[0.025em]" />
             <SectionTitle
