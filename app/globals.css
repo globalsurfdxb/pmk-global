@@ -280,3 +280,31 @@ body {
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
+
+/* intro hero tile: opens to full screen, corners round up on the way and settle square at the end */
+@property --intro-k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --intro-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 6px;
+}
+@keyframes intro-open {
+  to { --intro-k: 1; }
+}
+@keyframes intro-round {
+  0% { --intro-r: 6px; }
+  50% { --intro-r: clamp(28px, 3.5vw, 64px); }
+  100% { --intro-r: 0px; }
+}
+.intro-open {
+  clip-path: inset(calc((50% - var(--w) / 2) * (1 - var(--intro-k))) round var(--intro-r));
+}
+.intro-open[data-open="true"] {
+  animation:
+    intro-open 1.1s cubic-bezier(0.76, 0, 0.24, 1) both,
+    intro-round 1.1s cubic-bezier(0.45, 0, 0.55, 1) both;
+}

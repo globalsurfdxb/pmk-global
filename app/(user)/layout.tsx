@@ -4,6 +4,7 @@ import "../globals.css";
 import Header from "../components/client/layout/Header";
 import LenisProvider from "../components/client/layout/LenisProvider";
 import Footer from "../components/client/layout/Footer";
+import IntroAnimation from "../components/client/animations/IntroAnimation";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -27,6 +28,7 @@ export default function RootLayout({
     <html lang="en" className={`${montserrat.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <LenisProvider>
+          <IntroAnimation />
           <Header />
           {children}
           <Footer />
