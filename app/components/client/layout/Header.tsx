@@ -41,7 +41,7 @@ export default function Header() {
       )}
     >
       <div className="container">
-        <div className="relative flex items-center justify-between rounded-full bg-white py-[5px] pr-[6px] pl-[clamp(16px,1.58vw,30px)]">
+        <div className="relative flex items-center justify-between rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,0.08)] py-[5px] pr-[6px] pl-[clamp(16px,1.58vw,30px)]">
           <Link href="/" onClick={closeMenu} aria-label="PMK Group home" className="shrink-0">
             <Image
               src="/assets/logos/logo-color.svg"
@@ -72,7 +72,7 @@ export default function Header() {
             <Link
               href={CONTACT_LINK.href}
               onClick={closeMenu}
-              className="inline-flex max-h-[46px] min-h-[38px] md:min-h-[40px] xl:min-h-[42px] 2xl:min-h-[44px] 3xl:min-h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-black px-[clamp(18px,1.42vw,27px)] py-[clamp(10px,0.74vw,14px)] text-16 leading-[1.25] tracking-[-0.0002em] uppercase text-white hover:bg-primary"
+              className="inline-flex max-h-[46px] min-h-[38px] md:min-h-[40px] xl:min-h-[42px] 2xl:min-h-[44px] 3xl:min-h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-black px-[clamp(18px,1.42vw,27px)] py-[clamp(10px,0.74vw,14px)] text-16 leading-[1.25] tracking-[-0.02em] uppercase text-white hover:bg-primary"
             >
               <span className="text-trim">{CONTACT_LINK.label}</span>
             </Link>
@@ -95,7 +95,7 @@ export default function Header() {
           id="mobile-nav"
           aria-label="Mobile"
           className={cn(
-            "mt-2 grid overflow-hidden rounded-[24px] bg-white transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] xl:hidden",
+            "mt-2 grid overflow-hidden rounded-[24px] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.08)] transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] xl:hidden",
             menuOpen ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0",
           )}
         >
