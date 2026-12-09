@@ -13,7 +13,7 @@ export default function Hero({ data }: { data: HeroData }) {
           sizes="100vw"
           fetchPriority="high"
           loading="eager"
-          className="pointer-events-none object-cover"
+          className="object-cover"
         />
       )}
       {data.video && (

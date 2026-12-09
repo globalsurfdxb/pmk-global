@@ -153,6 +153,16 @@ body {
   font-family: var(--font-sans);
 }
 
+/* images and videos can't be dragged or selected; clicks pass through to their links */
+@layer base {
+  img,
+  video {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
 /* ---------- Container ---------- */
 .container {
   @apply mx-auto w-full px-[16px] xl:px-[15px];

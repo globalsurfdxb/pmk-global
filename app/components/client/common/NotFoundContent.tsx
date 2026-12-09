@@ -1,7 +1,6 @@
 import Image from "next/image";
 import RoundButton from "./RoundButton";
 
-/** 404 content in the home hero style; used by app/global-not-found.tsx and app/(user)/not-found.tsx */
 export default function NotFoundContent() {
   return (
     <main className="relative h-svh min-h-[560px] w-full overflow-hidden">
@@ -11,7 +10,7 @@ export default function NotFoundContent() {
         fill
         sizes="100vw"
         loading="eager"
-        className="pointer-events-none object-cover"
+        className="object-cover"
       />
       <div className="absolute inset-0 bg-black/60" />
 
