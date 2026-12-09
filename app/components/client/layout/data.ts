@@ -51,15 +51,14 @@ export const SOCIAL_LINKS = [
   { label: "YouTube", href: "#", icon: "/assets/icons/socials/yt.svg" },
 ];
 
-// address is CMS editor HTML, rendered with dangerouslySetInnerHTML
 export const FOOTER_ADDRESSES = [
   {
     heading: "Head Office",
-    address: "<p>Jebel Ali Industrial Area, Sheikh Zayed Road PO Box 487475, Dubai, UAE</p>",
+    address: `<p class="max-w-[324px]">Jebel Ali Industrial Area, Sheikh Zayed Road PO Box 487475, Dubai, UAE</p>`,
   },
   {
     heading: "PMK Stores",
-    address: "<p>Warehouse 10, J One Complex Jebel Ali, Dubai, UAE</p>",
+    address: `<p class="max-w-[309px]">Warehouse 10, J One Complex Jebel Ali, Dubai, UAE</p>`,
   },
 ];
 
