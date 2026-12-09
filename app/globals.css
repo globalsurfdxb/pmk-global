@@ -120,11 +120,11 @@
   /* fluid: 23px at 1900px → 17px at 420px (linear) */
   --text-23: clamp(17px, 17px + (100vw - 420px) * 6 / 1480, 23px);
 
-  /* 18px → 16px at 420px, 18px at 1920px (from Unity) */
-  --text-18: clamp(16px, 16px + (100vw - 420px) * 2 / 1500, 18px);
+  /* 18px at 1920px → 15px at 390px (linear) */
+  --text-18: clamp(15px, 15px + (100vw - 390px) * 3 / 1530, 18px);
 
-  /* 16px → 14px at 420px, 16px at 1920px (Gulf Cryo / Unity) */
-  --text-16: clamp(14px, 14px + (100vw - 420px) * 2 / 1500, 16px);
+  /* 16px at 1920px → 13px at 390px (linear) */
+  --text-16: clamp(13px, 13px + (100vw - 390px) * 3 / 1530, 16px);
 }
 
 /* scrollbar hide */
