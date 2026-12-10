@@ -32,7 +32,7 @@ export default function Cta({ data }: { data: CtaData }) {
           link={data.button.link}
           showLabel
           ringClass="border-border-color"
-          btnClass="lg:col-span-4 lg:col-start-9"
+          btnClass="lg:col-span-4 lg:col-start-9 min-[1900px]:ml-[-13px]"
         />
       </div>
     </section>
