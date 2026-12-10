@@ -43,9 +43,10 @@ export default function Counter({ value, play, delay = 0, className = "" }: Prop
     };
   }, [play, delay, from, target, value]);
 
-  // the hidden final value keeps the width steady while counting
+  // the hidden final value keeps the width steady while counting; no tabular-nums, so the
+  // digits keep their natural spacing and the heading's tight tracking reads as designed
   return (
-    <span className={`inline-grid tabular-nums ${className}`}>
+    <span className={`inline-grid ${className}`}>
       <span className="invisible col-start-1 row-start-1">{value}</span>
       <span ref={ref} className="col-start-1 row-start-1" aria-hidden>
         {value}
