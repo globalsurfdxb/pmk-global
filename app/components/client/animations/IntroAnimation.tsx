@@ -34,6 +34,9 @@ declare global {
   }
 }
 
+// plays once per visit: coming back to the home page from another page skips it
+const played = () => typeof window !== "undefined" && !!window.__introComplete;
+
 const complete = () => {
   window.__introComplete = true;
   window.dispatchEvent(new Event("introComplete"));
@@ -49,7 +52,7 @@ const push = "transition-[translate,scale] duration-1100 ease-[cubic-bezier(0.76
 
 export default function IntroAnimation() {
   const [step, setStep] = useState(0);
-  const [done, setDone] = useState(!INTRO_ENABLED);
+  const [done, setDone] = useState(() => !INTRO_ENABLED || played());
   const lenis = useLenis();
   const rootRef = useRef<HTMLDivElement>(null);
   const tileRef = useRef<HTMLSpanElement>(null);
@@ -74,6 +77,7 @@ export default function IntroAnimation() {
 
   useEffect(() => {
     if (!INTRO_ENABLED) return complete();
+    if (played()) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const root = document.documentElement;
     root.style.overflow = "hidden";
@@ -91,8 +95,10 @@ export default function IntroAnimation() {
   // keep smooth scroll paused while the intro plays
   useEffect(() => {
     if (!lenis) return;
-    if (done) lenis.start();
-    else lenis.stop();
+    if (done) return lenis.start();
+    lenis.stop();
+    // leaving the home page mid-intro must not leave scrolling paused
+    return () => lenis.start();
   }, [lenis, done]);
 
   if (done) return null;

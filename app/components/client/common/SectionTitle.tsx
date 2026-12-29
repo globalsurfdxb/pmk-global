@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -24,6 +24,8 @@ type Props = {
 const DURATION = 900;
 // long texts skip the blur: blurring hundreds of letters at once drops frames
 const LONG = 80;
+// longest wait for the web font before revealing anyway
+const FONT_WAIT = 1000;
 
 const WORD = "inline-block whitespace-nowrap";
 const CHAR =
@@ -43,7 +45,7 @@ const splitChars = (html: string) => {
   };
   const openWord = () => {
     if (inWord) return;
-    out += `<span class="${WORD}">` + open.join("");
+    out += `<span data-word class="${WORD}">` + open.join("");
     inWord = true;
   };
 
@@ -75,14 +77,93 @@ const splitChars = (html: string) => {
     }
   }
   closeWord();
-  return { html: out, count };
+  return { markup: { __html: out }, count };
+};
+
+// letters in separate inline-blocks lose the font's kerning, so titles run wider than the same plain text (and Figma).
+// measures the kerning of each letter pair and gives it back as a margin, in em so it scales with the title
+const restoreKerning = (root: HTMLElement) => {
+  const fonts = new Map<Element, string>();
+  const fontOf = (char: HTMLElement) => {
+    const parent = char.parentElement ?? root;
+    let font = fonts.get(parent);
+    if (font === undefined) {
+      const { fontStyle, fontWeight, fontFamily, textTransform } = getComputedStyle(parent);
+      font = `font-style:${fontStyle};font-weight:${fontWeight};font-family:${fontFamily};text-transform:${textTransform}`;
+      fonts.set(parent, font);
+    }
+    return font;
+  };
+
+  const probe = document.createElement("span");
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font-size:100px;letter-spacing:0;font-variant-ligatures:none";
+  const samples = new Map<string, HTMLElement>();
+  const sample = (text: string, font: string) => {
+    const key = font + text;
+    let el = samples.get(key);
+    if (!el) {
+      el = document.createElement("span");
+      el.style.cssText = `display:inline-block;${font}`;
+      el.textContent = text;
+      probe.append(el);
+      samples.set(key, el);
+    }
+    return el;
+  };
+  const pair = (a: string, b: string, font: string) => [sample(a + b, font), sample(a, font), sample(b, font)];
+
+  const chars = [...root.querySelectorAll<HTMLElement>("[style*='--i']")];
+  const gaps = chars.slice(0, -1).flatMap((char, i) => {
+    const next = chars[i + 1];
+    const font = fontOf(char);
+    if (font !== fontOf(next)) return [];
+    const [a, b] = [char.textContent ?? "", next.textContent ?? ""];
+    const word = char.closest("[data-word]");
+    const nextWord = next.closest("[data-word]");
+    if (word === nextWord) return [{ char, pairs: [pair(a, b, font)] }];
+    // across a space the kerning goes before it, so a wrapped line still starts flush
+    if (!nextWord || word?.nextElementSibling !== nextWord) return [];
+    return [{ char, pairs: [pair(a, " ", font), pair(" ", b, font)] }];
+  });
+
+  root.append(probe);
+  const width = (el: HTMLElement) => el.getBoundingClientRect().width;
+  const kerning = gaps.map(({ pairs }) => pairs.reduce((sum, [ab, a, b]) => sum + width(ab) - width(a) - width(b), 0) / 100);
+  probe.remove();
+
+  gaps.forEach(({ char }, i) => {
+    char.style.marginRight = `${kerning[i].toFixed(4)}em`;
+  });
 };
 
 export default function SectionTitle({ title, as: Tag = "h2", className, children, delay = 0, stagger = 22, onReveal, lead = 300, ready = true }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
-  const shown = inView && ready;
-  const { html, count } = splitChars(title);
+  const [fontReady, setFontReady] = useState(false);
+  const shown = inView && ready && fontReady;
+  // memoized: a new markup object would make React rewrite the letters and drop their kerning
+  const { markup, count } = useMemo(() => splitChars(title), [title]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let active = true;
+    const timer = window.setTimeout(() => setFontReady(true), FONT_WAIT);
+    const { fontStyle, fontWeight, fontFamily } = getComputedStyle(el);
+    document.fonts
+      .load(`${fontStyle} ${fontWeight} 16px ${fontFamily}`)
+      .catch(() => {})
+      .then(() => {
+        if (!active) return;
+        restoreKerning(el);
+        setFontReady(true);
+      });
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [markup]);
 
   useEffect(() => {
     const el = ref.current;
@@ -115,7 +196,7 @@ export default function SectionTitle({ title, as: Tag = "h2", className, childre
       style={{ "--d": `${delay}ms`, "--s": `${stagger}ms` } as CSSProperties}
       className={cn("group/title", className)}
     >
-      <span dangerouslySetInnerHTML={{ __html: html }} />
+      <span dangerouslySetInnerHTML={markup} />
       {children && (
         <span className={CHAR} style={{ "--i": count } as CSSProperties}>
           {children}
