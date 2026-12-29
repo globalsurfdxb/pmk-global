@@ -35,7 +35,8 @@ export default function SQS({ data }: { data: SQSData }) {
     <section className="section-spacing bg-white">
       <div className="container grid items-center gap-y-40 lg:grid-cols-[43%_53.19%] lg:justify-between">
         <div>
-          <SectionTitle title={data.title} className="section-title text-secondary" />
+          <SectionTitle title={data.title} className="section-title text-secondary tracking-[-0.025em]" />
+          
           <p className="mt-20 leading-[1.55556] tracking-[-0.025em]">{data.description}</p>
 
           <div className="mt-40 divide-y divide-border-color border-y border-border-color lg:mt-[clamp(40px,11vw-110px,100px)] lg:max-w-[433px]">

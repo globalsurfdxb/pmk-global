@@ -98,7 +98,7 @@ export const ourJourneyData: OurJourneyData = {
       title: "Entered the UAE market.",
       focus: "Fit-out and joinery",
       description: "Expanded into full interior fit-out and joinery services.",
-      image: "/assets/images/home/projects/pr-1.jpg",
+      image: "/assets/images/about-us/journey-2026.jpg",
     },
     {
       year: "2025",
