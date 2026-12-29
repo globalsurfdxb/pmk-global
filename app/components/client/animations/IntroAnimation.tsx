@@ -91,8 +91,10 @@ export default function IntroAnimation() {
   // keep smooth scroll paused while the intro plays
   useEffect(() => {
     if (!lenis) return;
-    if (done) lenis.start();
-    else lenis.stop();
+    if (done) return lenis.start();
+    lenis.stop();
+    // leaving the home page mid-intro must not leave scrolling paused
+    return () => lenis.start();
   }, [lenis, done]);
 
   if (done) return null;
