@@ -14,7 +14,7 @@ export default function HeroInner({ data }: { data: HeroInnerData }) {
       <div className="absolute inset-0 z-2 bg-black/60" />
       <div className="container h-full">
         <div className="relative z-10 flex h-full flex-col justify-end mb-10">
-          <SectionTitle title={data.title} className="section-title text-white" as="h1" />
+          <SectionTitle title={data.title} className="section-title text-white text-70 leading-[1.142857142857143]" as="h1" />
         </div>
       </div>
     </section>

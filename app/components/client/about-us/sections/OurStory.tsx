@@ -18,7 +18,7 @@ export default function OurStory({ data }: { data: OurStoryData }) {
   const showStats = useCallback(() => setStatsShown(true), []);
 
   return (
-    <section className="section-spacing text-secondary">
+    <section className="pt-50 pb-120 text-secondary">
       <div className="container grid gap-y-40 lg:grid-cols-[34%_1fr] lg:gap-x-[8.5%]">
         <Image
           src={data.image}

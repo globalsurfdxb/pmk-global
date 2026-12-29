@@ -76,12 +76,12 @@ export default function OurJourney({ data }: { data: OurJourneyData }) {
             if (Math.abs(dx) > Math.max(40, Math.abs(dy))) move(dx < 0 ? 1 : -1);
           }}
         >
-          <h3 className="grid self-center text-[clamp(72px,18vw,110px)] leading-none tracking-[-0.025em] md:text-[clamp(84px,8.85vw,170px)]">
+          <h3 className="grid self-center text-170 leading-[1] tracking-[-0.025em] ">
             {milestones.map(({ year }, index) => (
               <span
                 key={year}
                 aria-hidden={index !== active}
-                className="col-start-1 row-start-1 bg-[linear-gradient(133deg,#fff_10.5%,#383838_79%)] bg-clip-text text-transparent transition-opacity duration-700 ease-in-out aria-hidden:opacity-0 motion-reduce:transition-none"
+                className="col-start-1 row-start-1 bg-[linear-gradient(111.01deg,#FFFFFF_10.5%,#383838_78.89%)] w-fit bg-clip-text text-transparent transition-opacity duration-700 ease-in-out aria-hidden:opacity-0 motion-reduce:transition-none"
               >
                 {year}
               </span>
