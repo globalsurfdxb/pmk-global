@@ -43,7 +43,7 @@ const splitChars = (html: string) => {
   };
   const openWord = () => {
     if (inWord) return;
-    out += `<span class="${WORD}">` + open.join("");
+    out += `<span data-word class="${WORD}">` + open.join("");
     inWord = true;
   };
 
