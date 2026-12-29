@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import RoundButton from "../../common/RoundButton";
 import SectionTitle from "../../common/SectionTitle";
-import Stats from "./Stats";
+import Stats from "../../common/Stats";
 import type { WhoWeAreData } from "../types";
 
 // stats follow the statement, then the button slides in from the right

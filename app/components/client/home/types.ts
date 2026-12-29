@@ -1,3 +1,5 @@
+import type { Stat } from "../common/Stats";
+
 export type HeroData = {
   title: string;
   description: string;
@@ -11,7 +13,7 @@ export type WhoWeAreData = {
   description: string;
   /** CMS HTML */
   statement: string;
-  stats: { value: string; suffix: string; label: string }[];
+  stats: Stat[];
   button: { link: string; label: string };
 };
 

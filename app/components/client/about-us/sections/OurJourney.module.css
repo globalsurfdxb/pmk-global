@@ -1,0 +1,188 @@
+@property --journey-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.track {
+  --ease: cubic-bezier(0.65, 0, 0.22, 1);
+  --dot: clamp(10px, 0.78vw, 15px);
+  --gutter: 26px;
+  --preview-height: 44px;
+  display: grid;
+  min-width: 0;
+  overflow: clip;
+  padding-bottom: calc(var(--preview-height) + 24px);
+}
+
+.panel {
+  --journey-x: 108%;
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.panel[data-slot="-2"] {
+  --journey-x: -36%;
+}
+
+.panel[data-slot="-1"] {
+  --journey-x: -18%;
+}
+
+.panel[data-slot="4"] {
+  --journey-x: 126%;
+}
+
+.panel[data-slot="0"] {
+  --journey-x: 0px;
+}
+
+/* The rail and clip share one animated position and the same reference box. */
+.rail {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translateX(var(--journey-x));
+  opacity: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--gutter);
+  clip-path: inset(0 0 0 calc(var(--journey-x) + var(--dot) / 2));
+}
+
+.content[aria-hidden="true"] {
+  opacity: 0;
+}
+
+.panel[data-slot="0"] .rail {
+  opacity: 1;
+}
+
+.panel[aria-hidden="false"]:not([data-slot="0"]) .rail {
+  opacity: 0.7;
+}
+
+.marker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: var(--preview-height);
+}
+
+.preview {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  height: var(--preview-height);
+  padding-left: var(--gutter);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.preview:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (width < 1024px) {
+  /* Keep the controls below the image while the line sweeps across it. */
+  .rail {
+    transform: none;
+  }
+
+  .marker {
+    left: var(--journey-x);
+    height: 100%;
+    opacity: 0;
+  }
+
+  .panel[data-slot="0"] .marker {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marker {
+      transition: opacity 260ms ease;
+    }
+  }
+
+  .preview {
+    top: calc(100% + 24px);
+    left: 105%;
+  }
+
+  .panel[data-slot^="-"] .preview,
+  .panel[data-slot="0"] .preview {
+    left: -100px;
+  }
+
+  .panel[data-slot="1"] .preview {
+    left: 0;
+  }
+
+  .panel[data-slot="2"][aria-hidden="false"] .preview {
+    left: calc(100% - 94px);
+  }
+
+  .preview::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+}
+@media (min-width: 1024px) {
+  .track {
+    --gutter: 5.24%;
+    --preview-height: 100%;
+    padding-bottom: 0;
+  }
+
+  .content {
+    padding-right: 37.29%;
+  }
+
+  .panel[data-slot="1"] {
+    --journey-x: min(71.27%, calc(89.52% - 5 * var(--text-28) - 12px));
+  }
+
+  .panel[data-slot="2"][aria-hidden="false"] {
+    --journey-x: min(89.4%, calc(94.76% - 2.5 * var(--text-28)));
+  }
+
+  .panel[aria-hidden="false"]:not([data-slot="0"]) .rail {
+    opacity: 0.3;
+  }
+
+  .rail:has(.preview:is(:hover, :focus-visible):enabled) {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition: --journey-x 850ms var(--ease);
+  }
+
+  .rail {
+    transition: opacity 550ms ease;
+  }
+
+  .preview {
+    transition: opacity 350ms ease, left 850ms var(--ease);
+  }
+
+  .content[aria-hidden="true"] {
+    transition: opacity 260ms ease;
+  }
+}
