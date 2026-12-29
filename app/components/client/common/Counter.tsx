@@ -27,11 +27,13 @@ export default function Counter({ value, play, delay = 0, className = "" }: Prop
 
     let frame = 0;
     let start = 0;
-    el.textContent = String(from);
+    const digits = value.startsWith("0") ? value.length : 0;
+    const format = (n: number) => String(n).padStart(digits, "0");
+    el.textContent = format(from);
     const tick = (now: number) => {
       if (!start) start = now;
       const t = Math.min((now - start) / DURATION, 1);
-      el.textContent = String(Math.round(from + (target - from) * easeOutExpo(t)));
+      el.textContent = format(Math.round(from + (target - from) * easeOutExpo(t)));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     const timer = window.setTimeout(() => (frame = requestAnimationFrame(tick)), delay);

@@ -1,4 +1,5 @@
 import type { CtaData } from "../common/Cta";
+import { companyStats } from "../common/companyStats";
 import type { HeroData, MarketsData, ProjectsData, WhatWeDoData, WhoWeAreData, WhyPmkData } from "./types";
 
 export const heroData: HeroData = {
@@ -16,11 +17,7 @@ export const whoWeAreData: WhoWeAreData = {
     "We deliver world-class solutions through highly skilled teams and diverse project experience across public and private sectors.",
   statement:
     `<p>We’re a <strong class="font-bold">technology-driven</strong></p><p class="text-[#9A9A9A]">construction company built to deliver</p><p><strong class="font-bold">better, smarter, and more efficient</strong></p><p class="text-[#9A9A9A]">ways to build.</p>`,
-  stats: [
-    { value: "20", suffix: "+", label: "Years in operation" },
-    { value: "500", suffix: "+", label: "Workforce" },
-    { value: "400", suffix: "+", label: "Projects Delivered" },
-  ],
+  stats: companyStats,
   button: { link: "#", label: "Read More" },
 };
 

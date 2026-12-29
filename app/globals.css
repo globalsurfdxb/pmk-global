@@ -10,47 +10,15 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1440px;
   --breakpoint-3xl: 1601px;
-}
 
-@theme inline {
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --color-background: var(--background);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-border-color: var(--border-color);
-  --color-text-color: var(--text-color);
-  --color-cream-background: var(--cream-background);
-
-  --spacing-200: var(--space-200);
-  --spacing-180: var(--space-180);
-  --spacing-140: var(--space-140);
-  --spacing-135: var(--space-135);
-  --spacing-130: var(--space-130);
-  --spacing-120: var(--space-120);
-  --spacing-100: var(--space-100);
-  --spacing-90: var(--space-90);
-  --spacing-80: var(--space-80);
-  --spacing-70: var(--space-70);
-  --spacing-60: var(--space-60);
-  --spacing-50: var(--space-50);
-  --spacing-40: var(--space-40);
-  --spacing-30: var(--space-30);
-  --spacing-20: var(--space-20);
-
-  --text-70: var(--text-70);
-  --text-55: var(--text-55);
-  --text-50: var(--text-50);
-  --text-35: var(--text-35);
-  --text-28: var(--text-28);
-  --text-23: var(--text-23);
-  --text-18: var(--text-18);
-  --text-16: var(--text-16);
+  --radius-10: 10px;
 }
 
 /* ---------- Variables ---------- */
 :root {
   --background: #ffffff;
   --primary: #E30613;
+  --pink-light: #E9D6D7;
   --secondary: #333333;
   --border-color: #E9D6D7;
   --text-color: #4B4B4B;
@@ -127,6 +95,43 @@
   --text-16: clamp(13px, 13px + (100vw - 390px) * 3 / 1530, 16px);
 }
 
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-border-color: var(--border-color);
+  --color-text-color: var(--text-color);
+  --color-cream-background: var(--cream-background);
+
+  --spacing-200: var(--space-200);
+  --spacing-180: var(--space-180);
+  --spacing-140: var(--space-140);
+  --spacing-135: var(--space-135);
+  --spacing-130: var(--space-130);
+  --spacing-120: var(--space-120);
+  --spacing-100: var(--space-100);
+  --spacing-90: var(--space-90);
+  --spacing-80: var(--space-80);
+  --spacing-70: var(--space-70);
+  --spacing-60: var(--space-60);
+  --spacing-50: var(--space-50);
+  --spacing-40: var(--space-40);
+  --spacing-30: var(--space-30);
+  --spacing-20: var(--space-20);
+
+  --text-70: var(--text-70);
+  --text-55: var(--text-55);
+  --text-50: var(--text-50);
+  --text-35: var(--text-35);
+  --text-28: var(--text-28);
+  --text-23: var(--text-23);
+  --text-18: var(--text-18);
+  --text-16: var(--text-16);
+}
+
+
+
 /* scrollbar hide */
 ::-webkit-scrollbar {
   display: none;
@@ -151,6 +156,7 @@ body {
   background: var(--background);
   color: var(--text-color);
   font-family: var(--font-sans);
+  font-size: var(--text-18);
 }
 
 /* images and videos can't be dragged or selected; clicks pass through to their links */
@@ -268,4 +274,14 @@ body {
   animation:
     intro-open 1.1s cubic-bezier(0.76, 0, 0.24, 1) both,
     intro-round 1.1s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.gradient-text {
+  background: linear-gradient(214deg, #333333 60.89%, #E30613 111.36%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cmn-tracking{
+  @apply -tracking-[0.025em]
 }
