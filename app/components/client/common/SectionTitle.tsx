@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -75,14 +75,15 @@ const splitChars = (html: string) => {
     }
   }
   closeWord();
-  return { html: out, count };
+  return { markup: { __html: out }, count };
 };
 
 export default function SectionTitle({ title, as: Tag = "h2", className, children, delay = 0, stagger = 22, onReveal, lead = 300, ready = true }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const shown = inView && ready;
-  const { html, count } = splitChars(title);
+  // memoized: a new markup object would make React rewrite the letters
+  const { markup, count } = useMemo(() => splitChars(title), [title]);
 
   useEffect(() => {
     const el = ref.current;
@@ -115,7 +116,7 @@ export default function SectionTitle({ title, as: Tag = "h2", className, childre
       style={{ "--d": `${delay}ms`, "--s": `${stagger}ms` } as CSSProperties}
       className={cn("group/title", className)}
     >
-      <span dangerouslySetInnerHTML={{ __html: html }} />
+      <span dangerouslySetInnerHTML={markup} />
       {children && (
         <span className={CHAR} style={{ "--i": count } as CSSProperties}>
           {children}
