@@ -1,4 +1,6 @@
+import Cta from "../common/Cta";
 import HeroInner from "../common/HeroInner";
+import { ctaData } from "../home/data";
 import { featuresData, heroData, legacyData, mainData, ourJourneyData, ourStoryData, sqsData, visionMissionData } from "./data";
 import FeaturesSection from "./sections/FeaturesSection";
 import Legacy from "./sections/Legacy";
@@ -18,6 +20,7 @@ const Index = () => (
     <SQS data={sqsData} />
     <FeaturesSection data={featuresData} />
     <Legacy data={legacyData} />
+    <Cta data={ctaData} />
   </>
 );
 
