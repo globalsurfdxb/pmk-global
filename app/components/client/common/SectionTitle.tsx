@@ -24,6 +24,8 @@ type Props = {
 const DURATION = 900;
 // long texts skip the blur: blurring hundreds of letters at once drops frames
 const LONG = 80;
+// longest wait for the web font before revealing anyway
+const FONT_WAIT = 1000;
 
 const WORD = "inline-block whitespace-nowrap";
 const CHAR =
@@ -138,7 +140,8 @@ const restoreKerning = (root: HTMLElement) => {
 export default function SectionTitle({ title, as: Tag = "h2", className, children, delay = 0, stagger = 22, onReveal, lead = 300, ready = true }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
-  const shown = inView && ready;
+  const [fontReady, setFontReady] = useState(false);
+  const shown = inView && ready && fontReady;
   // memoized: a new markup object would make React rewrite the letters and drop their kerning
   const { markup, count } = useMemo(() => splitChars(title), [title]);
 
@@ -146,15 +149,19 @@ export default function SectionTitle({ title, as: Tag = "h2", className, childre
     const el = ref.current;
     if (!el) return;
     let active = true;
+    const timer = window.setTimeout(() => setFontReady(true), FONT_WAIT);
     const { fontStyle, fontWeight, fontFamily } = getComputedStyle(el);
     document.fonts
       .load(`${fontStyle} ${fontWeight} 16px ${fontFamily}`)
       .catch(() => {})
       .then(() => {
-        if (active) restoreKerning(el);
+        if (!active) return;
+        restoreKerning(el);
+        setFontReady(true);
       });
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, [markup]);
 
