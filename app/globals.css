@@ -159,6 +159,7 @@ body {
   color: var(--text-color);
   font-family: var(--font-sans);
   font-size: var(--text-18);
+  line-height: 1.555555555555556;
 }
 
 /* images and videos can't be dragged or selected; clicks pass through to their links */

@@ -1,4 +1,3 @@
-import type { CtaData } from "../common/Cta";
 import { companyStats } from "../common/companyStats";
 import type { HeroData, MarketsData, ProjectsData, WhatWeDoData, WhoWeAreData, WhyPmkData } from "./types";
 
@@ -97,10 +96,4 @@ export const projectsData: ProjectsData = {
     { title: "Logistics Warehouse", location: "Sharjah", image: "/assets/images/home/projects/logistics-warehouse.jpg", link: "#" },
   ],
   button: { link: "#", label: "See All Projects" },
-};
-
-export const ctaData: CtaData = {
-  title: "Tell Us What You're Building",
-  description: "Share your vision with us, and let’s explore the right way to bring it to life.",
-  button: { label: "Connect With Us", link: "#" },
 };

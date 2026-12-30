@@ -4,6 +4,7 @@ import "../globals.css";
 import Header from "../components/client/layout/Header";
 import LenisProvider from "../components/client/layout/LenisProvider";
 import Footer from "../components/client/layout/Footer";
+import SiteCta from "../components/client/layout/SiteCta";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -29,6 +30,7 @@ export default function RootLayout({
         <LenisProvider>
           <Header />
           {children}
+          <SiteCta />
           <Footer />
         </LenisProvider>
       </body>
