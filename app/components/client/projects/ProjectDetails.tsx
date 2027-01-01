@@ -7,7 +7,7 @@ import ProjectGallery from "./sections/ProjectGallery";
 import type { Project } from "./types";
 
 export default function ProjectDetails({ project }: { project: Project }) {
-  const { hero, facts, overview, scope, gallery } = getProjectDetails(project);
+  const { facts, overview, scope, gallery } = getProjectDetails(project);
   const related = projects
     .filter((item) => item.slug !== project.slug && item.sector === project.sector)
     .slice(-3);
@@ -15,14 +15,14 @@ export default function ProjectDetails({ project }: { project: Project }) {
   return (
     <main className="tracking-[-0.025em]">
       <article>
-        <header className="container pt-[clamp(120px,11vw,216px)] pb-50">
+        <header className="container pt-[clamp(120px,11.25vw,216px)] pb-50">
           <h1 className="section-title text-secondary">{project.title}. {project.location}</h1>
-          <p className="mt-30">
+          <p className="mt-30 cmn-tracking">
             {project.sector} <span className="mx-4">-</span> {project.location}
           </p>
         </header>
         <Image
-          src={hero ?? project.image}
+          src={project.banner}
           width={1920}
           height={770}
           sizes="100vw"
@@ -34,7 +34,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
           <dl className="container grid gap-y-30 sm:grid-cols-2 lg:grid-cols-[258fr_425fr_552fr_585fr]">
             {Object.entries(facts).map(([label, value]) => (
               <div key={label} className="pr-20 sm:even:border-l sm:even:border-border-color sm:even:pl-40 lg:not-first:border-l lg:not-first:border-border-color lg:not-first:pl-[min(5.2vw,100px)]">
-                <dt className="text-description font-semibold text-secondary uppercase">{label}</dt>
+                <dt className="text-description font-semibold text-secondary uppercase cmn-tracking">{label}</dt>
                 <dd className="mt-[10px]">{value}</dd>
               </div>
             ))}
@@ -71,7 +71,13 @@ export default function ProjectDetails({ project }: { project: Project }) {
       <section className="container section-spacing">
         <div className="mb-50 flex flex-wrap items-center justify-between gap-20">
           <h2 className="section-title text-secondary">Related Projects</h2>
-          <RoundButton link="/projects" label="View All Projects" showLabel variant="dark" size="sm" />
+          <RoundButton
+            link="/projects"
+            label="View All Projects"
+            showLabel
+            variant="dark"
+            size="sm"
+          />
         </div>
         <ul className="grid gap-50 [container-type:inline-size] md:grid-cols-3 md:[--image-height:30.715cqw]">
           {related.map((item) => (

@@ -4,5 +4,6 @@ export type Project = {
   sector: string;
   services: string[];
   location: string;
-  image: string;
+  thumbnail: string;
+  banner: string;
 };

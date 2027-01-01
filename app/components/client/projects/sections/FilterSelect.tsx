@@ -70,7 +70,7 @@ export default function FilterSelect({ label, value, options, onChange }: Props)
           event.currentTarget.focus();
           setActive(open ? null : selected);
         }}
-        className="group flex h-[42px] w-full cursor-pointer items-center justify-between gap-3 border-b border-border-color text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary aria-expanded:border-primary"
+        className="group flex h-[41px] w-full cursor-pointer items-center justify-between gap-3 border-b border-border-color text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary aria-expanded:border-primary"
       >
         <span className="truncate">{value || label}</span>
         <span aria-hidden className="mr-[3px] size-[10px] shrink-0 -translate-y-[2px] rotate-45 border-r-2 border-b-2 transition-transform group-aria-expanded:translate-y-[2px] group-aria-expanded:rotate-225 group-aria-expanded:text-primary motion-reduce:transition-none" />

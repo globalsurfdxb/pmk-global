@@ -1,7 +1,6 @@
 import type { Project } from "./types";
 
 type Details = {
-  hero?: string;
   gallery: string[];
   facts: Record<string, string>;
   overview: string;
@@ -13,7 +12,7 @@ export function getProjectDetails(project: Project): Details {
   if (project.slug === "usa-pavilion-expo-2020") return usaPavilion;
 
   return {
-    gallery: [project.image, "/assets/images/home/projects/pr-2.jpg"],
+    gallery: [project.thumbnail, "/assets/images/home/projects/pr-2.jpg"],
     facts: {
       Client: "Lorem Ipsum",
       "Lead Consultant": "Dolor Sit Amet",
@@ -41,7 +40,6 @@ export function getProjectDetails(project: Project): Details {
 }
 
 const usaPavilion: Details = {
-  hero: "/assets/images/projects/project-02-banner.jpg",
   gallery: [
     "/assets/images/projects/project-02-gallery/gallery-img-1-img.jpg",
     "/assets/images/projects/project-02-gallery/gallery-img-2-img.jpg",

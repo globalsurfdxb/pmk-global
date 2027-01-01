@@ -16,5 +16,9 @@ export default function SiteCta() {
   const pathname = usePathname();
   if (excludedPaths.has(pathname)) return null;
 
-  return <Cta key={pathname} data={ctaData} />;
+  const data = pathname === "/"
+    ? { ...ctaData, button: { ...ctaData.button, icon: "/assets/icons/red-arrow.svg" } }
+    : ctaData;
+
+  return <Cta key={pathname} data={data} />;
 }

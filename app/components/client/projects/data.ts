@@ -20,7 +20,8 @@ export const projects: Project[] = [
     slug: "expo-2020-motiongate",
     services: ["Civil Works"],
     location: "Dubai",
-    image: "/assets/images/projects/project-01.jpg",
+    thumbnail: "/assets/images/projects/project-01.jpg",
+    banner: "/assets/images/projects/project-01.jpg",
   },
   {
     title: "USA Pavilion, Expo 2020",
@@ -28,7 +29,8 @@ export const projects: Project[] = [
     slug: "usa-pavilion-expo-2020",
     services: ["Civil Works", "Fit-Out"],
     location: "Dubai",
-    image: "/assets/images/projects/project-02.jpg",
+    thumbnail: "/assets/images/projects/project-02.jpg",
+    banner: "/assets/images/projects/project-02-banner.jpg",
   },
   {
     title: "Motion Gate",
@@ -36,7 +38,8 @@ export const projects: Project[] = [
     slug: "motion-gate",
     services: ["Fit-Out"],
     location: "Dubai",
-    image: "/assets/images/projects/project-03.jpg",
+    thumbnail: "/assets/images/projects/project-03.jpg",
+    banner: "/assets/images/projects/project-03.jpg",
   },
   {
     title: "Sobha Hartland 12 Luxury Villas",
@@ -44,7 +47,8 @@ export const projects: Project[] = [
     slug: "sobha-hartland-12-luxury-villas",
     services: ["Turnkey Construction"],
     location: "Dubai",
-    image: "/assets/images/projects/project-04.jpg",
+    thumbnail: "/assets/images/projects/project-04.jpg",
+    banner: "/assets/images/projects/project-04.jpg",
   },
   {
     title: "MERAAS Outlet Village",
@@ -52,7 +56,8 @@ export const projects: Project[] = [
     slug: "meraas-outlet-village",
     services: ["Fit-Out"],
     location: "Dubai",
-    image: "/assets/images/projects/project-05.jpg",
+    thumbnail: "/assets/images/projects/project-05.jpg",
+    banner: "/assets/images/projects/project-05.jpg",
   },
   {
     title: "flydubai Headquarters",
@@ -60,7 +65,8 @@ export const projects: Project[] = [
     slug: "flydubai-headquarters",
     services: ["Civil Works"],
     location: "Dubai",
-    image: "/assets/images/projects/project-06.jpg",
+    thumbnail: "/assets/images/projects/project-06-thumb.jpg",
+    banner: "/assets/images/projects/project-06-banner.jpg",
   },
   {
     title: "UAE Pavilion",
@@ -68,6 +74,7 @@ export const projects: Project[] = [
     slug: "uae-pavilion",
     services: ["Structural Steel"],
     location: "Dubai",
-    image: "/assets/images/projects/project-07.jpg",
+    thumbnail: "/assets/images/projects/project-07.jpg",
+    banner: "/assets/images/projects/project-07.jpg",
   },
 ];

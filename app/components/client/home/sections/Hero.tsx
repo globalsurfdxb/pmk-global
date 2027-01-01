@@ -136,7 +136,7 @@ export default function Hero({ data }: { data: HeroData }) {
               className="text-description max-w-[53ch]"
             />
             <div className="mt-60 w-fit translate-y-[30px] opacity-0 transition-[translate,opacity] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/hero:translate-y-0 group-data-[shown=true]/hero:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
-              <RoundButton label={data.button.label} link={data.button.link} />
+              <RoundButton label={data.button.label} link={data.button.link} icon="/assets/icons/red-arrow.svg" />
             </div>
           </div>
         </div>

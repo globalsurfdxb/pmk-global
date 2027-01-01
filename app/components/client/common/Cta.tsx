@@ -9,7 +9,7 @@ import SectionTitle from "./SectionTitle";
 export type CtaData = {
   title: string;
   description: string;
-  button: { label: string; link: string };
+  button: { label: string; link: string; icon?: string };
 };
 
 export default function Cta({ data }: { data: CtaData }) {
@@ -30,6 +30,7 @@ export default function Cta({ data }: { data: CtaData }) {
         <RoundButton
           label={data.button.label}
           link={data.button.link}
+          icon={data.button.icon}
           showLabel
           ringClass="border-border-color"
           btnClass="lg:col-span-4 lg:col-start-9 min-[1900px]:ml-[-13px]"
