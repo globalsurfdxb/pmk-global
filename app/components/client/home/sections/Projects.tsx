@@ -85,6 +85,7 @@ export default function Projects({ data }: { data: ProjectsData }) {
         </Swiper>
 
         <RoundButton
+          icon="/assets/icons/red-arrow.svg"
           label={data.button.label}
           link={data.button.link}
           variant="dark"

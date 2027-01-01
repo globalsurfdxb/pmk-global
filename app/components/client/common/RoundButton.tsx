@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
+const defaultArrow = "/assets/icons/project-arrow.svg";
+
 interface RoundButtonProps {
   label: string;
   showLabel?: boolean;
@@ -29,7 +31,7 @@ export default function RoundButton({
   ariaLabel,
   onClick,
   type = "button",
-  icon = "/assets/icons/red-arrow.svg",
+  icon = defaultArrow,
   btnClass = "",
   ringClass = "",
   iconClass = "",
@@ -66,6 +68,7 @@ export default function RoundButton({
             size === "lg"
               ? "size-[16px] sm:size-[18px] md:size-[20px] lg:size-[22px] xl:size-[25px] 2xl:size-[27px] 3xl:size-[30px]"
               : "size-[12px] md:size-[13px] xl:size-[14px] 3xl:size-[15px]",
+            size === "sm" && icon === defaultArrow && "size-[15px]!",
             iconClass,
           )}
         />

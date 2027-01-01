@@ -48,7 +48,7 @@ export default function ProjectCardList({ data }: { data: Project[] }) {
                 : "md:w-[39.36%] [--image-height:35cqw]";
 
             return (
-              <li key={project.image} className={width}>
+              <li key={project.slug} className={width}>
                 <ProjectCard project={project} />
               </li>
             );
