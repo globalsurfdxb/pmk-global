@@ -1,6 +1,67 @@
-import { HeroInnerData } from "../common/HeroInner";
+import type { HeroInnerData } from "../common/HeroInner";
+import type { Project } from "./types";
 
 export const heroData: HeroInnerData = {
   title: "Projects",
   image: "/assets/images/projects/banner.jpg",
 };
+
+// Sample service assignments until the project scopes are confirmed.
+export const projects: Project[] = [
+  {
+    title: "Expo 2020 · Motiongate",
+    sector: "Commercial",
+    slug: "expo-2020-motiongate",
+    services: ["Civil Works"],
+    location: "Dubai",
+    image: "/assets/images/projects/project-01.jpg",
+  },
+  {
+    title: "USA Pavilion, Expo 2020",
+    sector: "Commercial",
+    slug: "usa-pavilion-expo-2020",
+    services: ["Civil Works", "Fit-Out"],
+    location: "Dubai",
+    image: "/assets/images/projects/project-02.jpg",
+  },
+  {
+    title: "Motion Gate",
+    sector: "Commercial",
+    slug: "motion-gate",
+    services: ["Fit-Out"],
+    location: "Dubai",
+    image: "/assets/images/projects/project-03.jpg",
+  },
+  {
+    title: "Sobha Hartland 12 Luxury Villas",
+    sector: "Commercial",
+    slug: "sobha-hartland-12-luxury-villas",
+    services: ["Turnkey Construction"],
+    location: "Dubai",
+    image: "/assets/images/projects/project-04.jpg",
+  },
+  {
+    title: "MERAAS Outlet Village",
+    sector: "Commercial",
+    slug: "meraas-outlet-village",
+    services: ["Fit-Out"],
+    location: "Dubai",
+    image: "/assets/images/projects/project-05.jpg",
+  },
+  {
+    title: "flydubai Headquarters",
+    sector: "Commercial",
+    slug: "flydubai-headquarters",
+    services: ["Civil Works"],
+    location: "Dubai",
+    image: "/assets/images/projects/project-06.jpg",
+  },
+  {
+    title: "UAE Pavilion",
+    sector: "Commercial",
+    slug: "uae-pavilion",
+    services: ["Structural Steel"],
+    location: "Dubai",
+    image: "/assets/images/projects/project-07.jpg",
+  },
+];
