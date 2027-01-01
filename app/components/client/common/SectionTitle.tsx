@@ -8,6 +8,7 @@ type Props = {
   title: string;
   as?: ElementType;
   className?: string;
+  maxWidth?: CSSProperties["maxWidth"];
   /** animates in last, e.g. a logo */
   children?: ReactNode;
   delay?: number;
@@ -137,7 +138,7 @@ const restoreKerning = (root: HTMLElement) => {
   });
 };
 
-export default function SectionTitle({ title, as: Tag = "h2", className, children, delay = 0, stagger = 22, onReveal, lead = 300, ready = true }: Props) {
+export default function SectionTitle({ title, as: Tag = "h2", className, maxWidth, children, delay = 0, stagger = 22, onReveal, lead = 300, ready = true }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [fontReady, setFontReady] = useState(false);
@@ -193,7 +194,7 @@ export default function SectionTitle({ title, as: Tag = "h2", className, childre
       ref={ref}
       data-shown={shown}
       data-blur={count <= LONG}
-      style={{ "--d": `${delay}ms`, "--s": `${stagger}ms` } as CSSProperties}
+      style={{ maxWidth, "--d": `${delay}ms`, "--s": `${stagger}ms` } as CSSProperties}
       className={cn("group/title", className)}
     >
       <span dangerouslySetInnerHTML={markup} />

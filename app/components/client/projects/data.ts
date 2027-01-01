@@ -6,6 +6,12 @@ export const heroData: HeroInnerData = {
   image: "/assets/images/projects/banner.jpg",
 };
 
+export const introData = {
+  title: "Your projects, our people, delivered across the UAE.",
+  description:
+    "We have delivered a diverse portfolio of high-impact projects across the UAE, spanning luxury villas, mission-critical facilities, industrial developments, large-scale civil works and premium fit-out packages. Our work with leading developers, global consultants and Tier 1 contractors shows our ability to deliver complex scopes on landmark projects consistently, with technical excellence and disciplined delivery.",
+};
+
 // Sample service assignments until the project scopes are confirmed.
 export const projects: Project[] = [
   {

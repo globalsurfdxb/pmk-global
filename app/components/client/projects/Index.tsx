@@ -1,13 +1,13 @@
 import HeroInner from "../common/HeroInner";
-import { heroData, projects } from "./data";
-import Main from "./sections/Main";
+import PageIntro from "../common/PageIntro";
+import { heroData, introData, projects } from "./data";
 import ProjectCardList from "./sections/ProjectCardList";
 
 const Index = () => {
   return (
     <>
       <HeroInner data={heroData} />
-      <Main />
+      <PageIntro {...introData} />
       <ProjectCardList data={projects} />
     </>
   );

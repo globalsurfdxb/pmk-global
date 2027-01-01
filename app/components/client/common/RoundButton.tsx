@@ -8,6 +8,8 @@ interface RoundButtonProps {
   variant?: "light" | "dark";
   size?: "lg" | "sm";
   link?: string;
+  download?: boolean;
+  ariaLabel?: string;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
   icon?: string;
@@ -23,6 +25,8 @@ export default function RoundButton({
   variant = "light",
   size = "lg",
   link,
+  download,
+  ariaLabel,
   onClick,
   type = "button",
   icon = "/assets/icons/red-arrow.svg",
@@ -86,9 +90,17 @@ export default function RoundButton({
     btnClass,
   );
 
+  if (link && download) {
+    return (
+      <a href={link} download aria-label={ariaLabel ?? label} className={className}>
+        {content}
+      </a>
+    );
+  }
+
   if (link) {
     return (
-      <Link href={link} aria-label={showLabel ? undefined : label} className={className}>
+      <Link href={link} aria-label={ariaLabel ?? (showLabel ? undefined : label)} className={className}>
         {content}
       </Link>
     );
@@ -98,7 +110,7 @@ export default function RoundButton({
     <button
       type={type}
       onClick={onClick}
-      aria-label={showLabel ? undefined : label}
+      aria-label={ariaLabel ?? (showLabel ? undefined : label)}
       className={cn(className, "cursor-pointer")}
     >
       {content}
