@@ -1,0 +1,42 @@
+@media (prefers-reduced-motion: no-preference) {
+  .dialog,
+  .dialog::backdrop {
+    opacity: 0;
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .dialog {
+    transform: translateY(24px);
+  }
+
+  .dialog[open],
+  .dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: 400ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dialog[open] {
+    transform: translateY(0);
+  }
+
+  /* Keep the native dialog and backdrop visible until the exit finishes. */
+  @supports (transition-behavior: allow-discrete) {
+    .dialog,
+    .dialog::backdrop {
+      transition-property: opacity, transform, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .dialog[open] {
+      transform: translateY(24px);
+    }
+  }
+}

@@ -1,0 +1,85 @@
+.gallery {
+  /* Horizontal spacing follows the viewport independently of slide height. */
+  --unit: max(0.052083333vw, 0.625px);
+  --outer-height: 361px;
+  --side-height: 471px;
+  --center-height: 556px;
+  position: relative;
+  height: var(--center-height);
+}
+
+@media (width < 1024px) {
+  .gallery {
+    --outer-height: calc(361 * var(--unit));
+    --side-height: calc(471 * var(--unit));
+    --center-height: calc(556 * var(--unit));
+  }
+}
+
+.gallery li {
+  position: absolute;
+  left: 50%;
+  overflow: hidden;
+  border-radius: 7px;
+  animation: glide 20s ease-in-out infinite;
+}
+
+/* Each stop holds for 2.8s and moves for 1.2s. Split the edge transition
+   at its midpoint so the photo wraps offscreen without slowing down. */
+@keyframes glide {
+  0%, 3%, 17%, 83%, 97%, 100% {
+    width: calc(433 * var(--unit));
+    height: var(--outer-height);
+  }
+  0% {
+    transform: translateX(calc(966 * var(--unit)));
+    animation-timing-function: cubic-bezier(0.42, 0.5, 0.71, 1);
+  }
+  3%, 17% { transform: translateX(calc(739.5 * var(--unit))); }
+  23%, 37%, 63%, 77% {
+    width: calc(433 * var(--unit));
+    height: var(--side-height);
+  }
+  23%, 37% { transform: translateX(calc(286.5 * var(--unit))); }
+  43%, 57% {
+    width: calc(533 * var(--unit));
+    height: var(--center-height);
+    transform: translateX(calc(-266.5 * var(--unit)));
+  }
+  63%, 77% { transform: translateX(calc(-719.5 * var(--unit))); }
+  83%, 97% { transform: translateX(calc(-1172.5 * var(--unit))); }
+  97% { animation-timing-function: cubic-bezier(0.29, 0, 0.58, 0.5); }
+  100% { transform: translateX(calc(-1399 * var(--unit))); }
+}
+
+@media (hover: hover) {
+  .gallery:hover li {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    overflow-x: auto;
+    height: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .gallery li {
+    position: relative;
+    left: auto;
+    flex: 0 0 min(78vw, 433px);
+    aspect-ratio: 433 / 471;
+    animation: none;
+    scroll-snap-align: center;
+  }
+
+  @media (min-width: 1024px) {
+    .gallery li { height: var(--outer-height); }
+    .gallery li:nth-child(even) { height: var(--side-height); }
+    .gallery li:nth-child(3) { height: var(--center-height); }
+  }
+}

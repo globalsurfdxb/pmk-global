@@ -5,7 +5,7 @@ export const NAV_ITEMS = [
   { label: "Our Commitment", href: "#" },
   { label: "Projects", href: "#" },
   { label: "Clients", href: "#" },
-  { label: "Careers", href: "#" },
+  { label: "Careers", href: "/careers" },
   { label: "Media", href: "#" },
 ];
 
@@ -38,7 +38,7 @@ export const FOOTER_MENUS = [
       { label: "Our Commitment", href: "#" },
       { label: "Projects", href: "#" },
       { label: "Clients", href: "#" },
-      { label: "Careers", href: "#" },
+      { label: "Careers", href: "/careers" },
       { label: "Media", href: "#" },
     ],
   },
